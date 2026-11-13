@@ -54,6 +54,7 @@ import { ServiceEditorModal, type ServiceDraft } from "./components/ServiceEdito
 import { AvailabilitySection } from "./components/AvailabilitySection";
 import { GoogleSection } from "./components/GoogleSection";
 
+import { CATALOG_LIMIT_EXCEEDED_CODE, SERVICES_PER_PROFESSIONAL } from "@/lib/whatsapp-limits";
 import {
   DEFAULT_PIX_DEPOSIT,
   EMPTY_CLINIC_CTX,
@@ -954,7 +955,12 @@ export default function ConfiguracaoPage() {
         scope: "both",
       });
       console.error("secretaria hub: failed to save configuration", e);
-      flash("Não foi possível salvar agora. Nada foi alterado. Tente novamente.", "error");
+      flash(
+        e instanceof HubApiError && e.code === CATALOG_LIMIT_EXCEEDED_CODE
+          ? e.message + " Nada foi alterado."
+          : "Não foi possível salvar agora. Nada foi alterado. Tente novamente.",
+        "error",
+      );
     } finally {
       savingRef.current = false;
       setSaving(false);
@@ -1005,7 +1011,9 @@ export default function ConfiguracaoPage() {
         // build a payload that wipes whatever the hub holds for them — see
         // lib/hydration.ts. Editing an existing catalog row still changes
         // nothing about who offers it.
-        if (!existing && professionalEditable) {
+        // At the per-doctor limit the new service still enters the CLINIC
+        // catalog, but is not ticked for this doctor — that save would be refused.
+        if (!existing && professionalEditable && services.length < SERVICES_PER_PROFESSIONAL) {
           const row = applyWireServices([saved])[0];
           setServices((prev) =>
             prev.some((svc) => svc.serviceId === row.id)
@@ -1025,7 +1033,7 @@ export default function ConfiguracaoPage() {
         setSavingService(false);
       }
     },
-    [session, editingService, professionalEditable, prefs.defaultDur],
+    [session, editingService, professionalEditable, prefs.defaultDur, services.length],
   );
 
   // --- Descartar: restores the last confirmed snapshot, with zero requests ---

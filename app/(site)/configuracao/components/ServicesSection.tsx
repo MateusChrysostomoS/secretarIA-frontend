@@ -29,6 +29,8 @@ import { Btn, HelpTip, Icon } from "../../_shared/ui";
 import { Section } from "./Section";
 import { CSelect } from "./CSelect";
 import { InlineNote } from "./InlineNote";
+import { CatalogLimitNote } from "./CatalogLimitNote";
+import { catalogLimitStatus } from "@/lib/whatsapp-limits";
 import { catalogRows, offerService, type CatalogRow } from "../lib/catalog";
 import type { CatalogService, Service } from "../lib/types";
 
@@ -75,6 +77,10 @@ export function ServicesSection({
 }: ServicesSectionProps) {
   const rows = useMemo(() => catalogRows(catalog ?? [], services), [catalog, services]);
   const offeredCount = rows.filter((r) => r.service !== null).length;
+  // Count limits (TASK-082): only ADDING locks. Unticking, editing and the
+  // controls of services already offered stay free, even above the limit.
+  const doctorLimit = catalogLimitStatus("professionalServices", offeredCount);
+  const clinicLimit = catalogLimitStatus("clinicServices", catalog?.length ?? 0);
 
   // Ticking a service on/off. "Off" REMOVES the entry rather than flagging it
   // inactive: an unticked box means "I do not offer this", and keeping a
@@ -136,6 +142,9 @@ export function ServicesSection({
             </InlineNote>
           ) : null}
 
+          <CatalogLimitNote label="Serviços deste profissional" status={doctorLimit} />
+          <CatalogLimitNote label="Serviços da clínica" status={clinicLimit} />
+
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {rows.map((row) => (
               <CatalogRowCard
@@ -147,13 +156,15 @@ export function ServicesSection({
                 onPatch={(changes) => patch(row, changes)}
                 onEdit={() => row.catalog && onEditCatalogService(row.catalog)}
                 readOnly={readOnly}
+                addBlocked={!doctorLimit.canAdd}
               />
             ))}
 
             <button
               type="button"
               onClick={() => onEditCatalogService(null)}
-              disabled={readOnly}
+              disabled={readOnly || !clinicLimit.canAdd}
+              title={!clinicLimit.canAdd ? "A clínica chegou no limite de serviços — remova um antes de criar outro." : undefined}
               style={{
                 display: "inline-flex", alignItems: "center", gap: 8,
                 alignSelf: "flex-start", marginTop: 2,
@@ -161,8 +172,8 @@ export function ServicesSection({
                 fontSize: 13.5, fontWeight: 600,
                 color: "var(--brand)", background: "var(--brand-tint)",
                 border: "1px dashed var(--brand)",
-                opacity: readOnly ? 0.5 : 1,
-                cursor: readOnly ? "not-allowed" : "pointer",
+                opacity: readOnly || !clinicLimit.canAdd ? 0.5 : 1,
+                cursor: readOnly || !clinicLimit.canAdd ? "not-allowed" : "pointer",
               }}
             >
               <Icon name="plus" size={16} />
@@ -187,6 +198,7 @@ function CatalogRowCard({
   onPatch,
   onEdit,
   readOnly,
+  addBlocked,
 }: {
   row: CatalogRow;
   roster: { id: string; name: string }[] | null;
@@ -195,6 +207,9 @@ function CatalogRowCard({
   onPatch: (changes: Partial<Service>) => void;
   onEdit: () => void;
   readOnly?: boolean;
+  // This professional is at/over the per-doctor limit: ticking a service they
+  // do not offer yet is refused; unticking (and everything else) is not.
+  addBlocked?: boolean;
 }) {
   const offered = row.service !== null;
   // Who else offers it, by name. Ids missing from the roster are dropped
@@ -228,7 +243,8 @@ function CatalogRowCard({
             type="checkbox"
             checked={offered}
             onChange={(e) => onToggle(e.target.checked)}
-            disabled={readOnly}
+            disabled={readOnly || (addBlocked && !offered)}
+            title={addBlocked && !offered ? "Limite de serviços por profissional atingido — desmarque um antes." : undefined}
             aria-label={"Oferecer " + row.name}
             style={{ width: 17, height: 17, flexShrink: 0, cursor: "inherit" }}
           />

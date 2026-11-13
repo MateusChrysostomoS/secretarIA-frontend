@@ -23,6 +23,7 @@ import {
   ManageApiError,
   type Session,
 } from "./manage-api";
+import { CATALOG_LIMIT_EXCEEDED_CODE, catalogLimitErrorMessage } from "./whatsapp-limits";
 
 // ---------------------------------------------------------------------------
 // Config
@@ -179,8 +180,23 @@ async function parseHubResponse<T>(res: Response): Promise<T> {
       const rawCode = (rawDetail as { code?: unknown }).code;
       code = typeof rawCode === "string" ? rawCode : undefined;
       detail = rawDetail as Record<string, unknown>;
+    } else if (
+      rawDetail &&
+      typeof rawDetail === "object" &&
+      typeof (rawDetail as { code?: unknown }).code === "string"
+    ) {
+      // {code, ...} WITHOUT a message (TASK-082: catalog_limit_exceeded carries
+      // limit/count only). Keep the code and detail; the text is the status
+      // text, never the raw code.
+      code = (rawDetail as { code: string }).code;
+      detail = rawDetail as Record<string, unknown>;
+      message = res.statusText;
     } else {
       message = res.statusText;
+    }
+    // A save that would grow a list past its limit: say so in Portuguese.
+    if (code === CATALOG_LIMIT_EXCEEDED_CODE) {
+      message = catalogLimitErrorMessage(Number(detail?.limit));
     }
     throw new HubApiError(res.status, message, code, detail);
   }
