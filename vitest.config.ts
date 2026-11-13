@@ -15,4 +15,6 @@ export default defineConfig({
       "@": path.resolve(__dirname, "."),
     },
   },
+  // Lets a test render a .tsx component to static markup; tsconfig keeps "preserve" for Next.
+  esbuild: { jsx: "automatic" },
 });

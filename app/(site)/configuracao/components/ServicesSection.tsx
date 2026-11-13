@@ -80,7 +80,8 @@ export function ServicesSection({
   // Count limits (TASK-082): only ADDING locks. Unticking, editing and the
   // controls of services already offered stay free, even above the limit.
   const doctorLimit = catalogLimitStatus("professionalServices", offeredCount);
-  const clinicLimit = catalogLimitStatus("clinicServices", catalog?.length ?? 0);
+  // Active services only: retired rows stay in the catalog but the server's 120 ignores them.
+  const clinicLimit = catalogLimitStatus("clinicServices", (catalog ?? []).filter((s) => s.active).length);
 
   // Ticking a service on/off. "Off" REMOVES the entry rather than flagging it
   // inactive: an unticked box means "I do not offer this", and keeping a
