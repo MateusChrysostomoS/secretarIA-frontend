@@ -3,9 +3,9 @@
     "repository":  "secretarIA-frontend",
     "repository_path":  "C:\\TECH\\BRAIN\\secretarIA-frontend",
     "branch":  "main",
-    "commit":  "0c92f33094ab0707b7c4e6e9854223b37506cf65",
-    "generated_at":  "2026-09-25T04:46:23.5415135Z",
+    "commit":  "8e981184f91cf8818dcb07caa924451cecc4184a",
+    "generated_at":  "2026-11-14T16:34:08.8894456Z",
     "graphify_version":  "0.9.5",
     "graph_schema":  "networkx-node-link (unversioned upstream)",
-    "graph_sha256":  "01e6f6af819d97394e7ff38a325e7c49d7803e3266104ff017b43d1fce35e7d2"
+    "graph_sha256":  "2541c67753d15aa31209f08daf43b2efe3e669aec2469b3f8eaa08dcf8cdc0b0"
 }
