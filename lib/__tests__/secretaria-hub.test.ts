@@ -330,3 +330,35 @@ describe("google_calendar_mode on TenantConfigWire", () => {
     expect(JSON.parse(opts.body)).toEqual({ google_calendar_mode: "per_professional" });
   });
 });
+
+// ---------------------------------------------------------------------------
+// catalog_limit_exceeded (TASK-082) — a 422 whose detail has a code and NO
+// message: the clinic must read Portuguese, never the raw code.
+// ---------------------------------------------------------------------------
+
+describe("catalog_limit_exceeded 422", () => {
+  it("keeps the code and detail, and writes the message in Portuguese", async () => {
+    mockHubTokenMint();
+    fetchMock.mockResolvedValueOnce(
+      mockResponse(
+        422,
+        { detail: { code: "catalog_limit_exceeded", limit: 40, count: 41 } },
+        "Unprocessable Entity",
+      ),
+    );
+
+    let err: unknown;
+    try {
+      await hub.getTenantConfig(makeSession());
+    } catch (e) {
+      err = e;
+    }
+    const e = err as InstanceType<HubModule["HubApiError"]>;
+    expect(e).toBeInstanceOf(hub.HubApiError);
+    expect(e.status).toBe(422);
+    expect(e.code).toBe("catalog_limit_exceeded");
+    expect(e.detail).toMatchObject({ limit: 40, count: 41 });
+    expect(e.message).toMatch(/limite é de 40 serviços por profissional/);
+    expect(e.message).not.toContain("catalog_limit_exceeded");
+  });
+});

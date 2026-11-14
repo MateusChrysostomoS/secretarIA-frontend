@@ -30,6 +30,7 @@ import { CToggle } from "./CToggle";
 import { ToggleRow } from "./ToggleRow";
 import {
   createTenantCustomInsurancePlan,
+  HubApiError,
   getInsuranceCatalog,
   getInsurancePlans,
   patchInsurancePlanDeposit,
@@ -40,7 +41,19 @@ import {
 } from "@/lib/secretaria-hub";
 import type { Session } from "@/lib/manage-api";
 import type { InsuranceModeState } from "../lib/insurance";
-import { MAX_LIST_ROW_TITLE_CHARS, insurancesError } from "@/lib/whatsapp-limits";
+import {
+  CATALOG_LIMIT_EXCEEDED_CODE,
+  MAX_LIST_ROW_TITLE_CHARS,
+  catalogLimitStatus,
+  insurancesError,
+} from "@/lib/whatsapp-limits";
+import { CatalogLimitNote } from "./CatalogLimitNote";
+
+// The server's 422 limit refusal already carries a Portuguese sentence
+// (lib/secretaria-hub.ts); anything else keeps the caller's generic text.
+function limitMessageOr(e: unknown, fallback: string): string {
+  return e instanceof HubApiError && e.code === CATALOG_LIMIT_EXCEEDED_CODE ? e.message : fallback;
+}
 
 // The fixed disclaimer required by SPEC §5.1/§6 — always visible next to the
 // deposit toggles, in both the clinic and the professional widgets.
@@ -167,7 +180,7 @@ export function InsuranceSection({ session, readOnly, insuranceMode }: Insurance
       insuranceMode.notifyPlansChanged();
     } catch (e) {
       console.error("secretaria configuracao: failed to update clinic insurance plans", e);
-      setRowError("Não foi possível salvar essa mudança agora. Tente novamente.");
+      setRowError(limitMessageOr(e, "Não foi possível salvar essa mudança agora. Tente novamente."));
     } finally {
       setListSaving(false);
     }
@@ -215,7 +228,7 @@ export function InsuranceSection({ session, readOnly, insuranceMode }: Insurance
       setOtherDeposit(true);
     } catch (e) {
       console.error("secretaria configuracao: failed to create custom insurance plan", e);
-      setOtherError("Não foi possível salvar esse convênio agora. Tente novamente.");
+      setOtherError(limitMessageOr(e, "Não foi possível salvar esse convênio agora. Tente novamente."));
     } finally {
       setOtherSaving(false);
     }
@@ -354,6 +367,9 @@ export function InsuranceSection({ session, readOnly, insuranceMode }: Insurance
     c.name.toLowerCase().includes(search.trim().toLowerCase()),
   );
   const customPlans = (plans ?? []).filter((p) => p.is_custom);
+  // Count limit (TASK-082): only ADDING locks; unticking, editing and the
+  // deposit toggles stay free, even for a clinic already above the limit.
+  const planLimit = catalogLimitStatus("insurancePlans", (plans ?? []).length);
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
@@ -384,6 +400,8 @@ export function InsuranceSection({ session, readOnly, insuranceMode }: Insurance
 
       {catalog !== null && (
         <>
+          {plans !== null && <CatalogLimitNote label="Convênios da clínica" status={planLimit} />}
+
           <TextInput
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -409,7 +427,7 @@ export function InsuranceSection({ session, readOnly, insuranceMode }: Insurance
                     <CToggle
                       on={checked}
                       onChange={(v) => toggleCatalogPlan(entry, v)}
-                      disabled={readOnly || listSaving}
+                      disabled={readOnly || listSaving || (!checked && !planLimit.canAdd)}
                       label={"Aceitar " + entry.name}
                     />
                     <span style={{ fontSize: 13.5, color: "var(--ink)" }}>{entry.name}</span>
@@ -474,7 +492,7 @@ export function InsuranceSection({ session, readOnly, insuranceMode }: Insurance
           )}
 
           {!showOtherForm && (
-            <Btn variant="outline" size="sm" icon="plus" onClick={() => setShowOtherForm(true)} disabled={readOnly}>
+            <Btn variant="outline" size="sm" icon="plus" onClick={() => setShowOtherForm(true)} disabled={readOnly || !planLimit.canAdd}>
               Outro
             </Btn>
           )}

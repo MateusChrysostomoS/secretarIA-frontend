@@ -153,3 +153,92 @@ export function insurancesError(plans: string[]): string | null {
     " — o WhatsApp corta na lista que o paciente vê."
   );
 }
+
+// ---------------------------------------------------------------------------
+// Count limits — TASK-082 (CONTRACT §e). Keep this block IDENTICAL in
+// secretarIA-frontend and Brain-Message-Frontend (`lib/whatsapp-limits.ts`),
+// and in step with secretarIA's `core/catalog_limits.py`.
+//
+// Why they exist: the patient's WhatsApp/Portal lists page through the
+// catalogue, and the server refuses to GROW a list past these numbers.
+// "No growth past the limit": a clinic already above a limit can still load,
+// edit, reorder and remove — it just cannot add. So `canAdd` is the only thing
+// the screens lock; everything else stays editable.
+// ---------------------------------------------------------------------------
+
+export const SERVICES_PER_PROFESSIONAL = 40;
+export const SERVICES_PER_CLINIC = 120;
+export const INSURANCE_PLANS_PER_CLINIC = 60;
+
+// `detail.code` of the 422 the server answers when a save would grow a list
+// past its limit: {"detail":{"code":"catalog_limit_exceeded","limit":N,"count":M}}.
+export const CATALOG_LIMIT_EXCEEDED_CODE = "catalog_limit_exceeded";
+
+export type CatalogLimitKind = "professionalServices" | "clinicServices" | "insurancePlans";
+
+const CATALOG_LIMIT_BY_KIND: Record<CatalogLimitKind, number> = {
+  professionalServices: SERVICES_PER_PROFESSIONAL,
+  clinicServices: SERVICES_PER_CLINIC,
+  insurancePlans: INSURANCE_PLANS_PER_CLINIC,
+};
+
+// "<limit> serviços por profissional" etc. — the phrase the warnings reuse.
+const CATALOG_LIMIT_SUBJECT: Record<CatalogLimitKind, string> = {
+  professionalServices: "serviços por profissional",
+  clinicServices: "serviços por clínica",
+  insurancePlans: "convênios por clínica",
+};
+
+export type CatalogLimitState = "ok" | "at-limit" | "over";
+
+export type CatalogLimitStatus = {
+  count: number;
+  limit: number;
+  // "34/40" — always shown, so the clinic sees how close it is.
+  counter: string;
+  state: CatalogLimitState;
+  // False at or above the limit: the "add" controls lock, nothing else does.
+  canAdd: boolean;
+  // Words (the screens add an icon): never colour alone. Null while under.
+  warning: string | null;
+};
+
+export function catalogLimitStatus(kind: CatalogLimitKind, rawCount: number): CatalogLimitStatus {
+  const limit = CATALOG_LIMIT_BY_KIND[kind];
+  const count = Math.max(0, Math.floor(rawCount));
+  const subject = CATALOG_LIMIT_SUBJECT[kind];
+  const base = { count, limit, counter: `${count}/${limit}` };
+  if (count > limit) {
+    return {
+      ...base,
+      state: "over",
+      canAdd: false,
+      warning:
+        `Passou do limite de ${limit} ${subject}: são ${count}. Você pode continuar editando ` +
+        "e remover itens, mas não dá para adicionar novos até ficar abaixo do limite.",
+    };
+  }
+  if (count === limit) {
+    return {
+      ...base,
+      state: "at-limit",
+      canAdd: false,
+      warning:
+        `Chegou no limite de ${limit} ${subject}. Para adicionar outro, remova um antes.`,
+    };
+  }
+  return { ...base, state: "ok", canAdd: true, warning: null };
+}
+
+// The server's 422 as a sentence for the clinic — never the raw code. The
+// limit number tells which list it was (40 / 120 / 60 are all distinct).
+export function catalogLimitErrorMessage(limit: number | undefined | null): string {
+  const kind = (Object.keys(CATALOG_LIMIT_BY_KIND) as CatalogLimitKind[]).find(
+    (k) => CATALOG_LIMIT_BY_KIND[k] === limit,
+  );
+  if (!kind) return "Esta lista chegou no limite e não aceita mais itens. Remova um e tente de novo.";
+  return (
+    `Não foi possível adicionar: o limite é de ${CATALOG_LIMIT_BY_KIND[kind]} ` +
+    `${CATALOG_LIMIT_SUBJECT[kind]}. Remova um item e tente de novo.`
+  );
+}
