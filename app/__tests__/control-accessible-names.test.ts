@@ -45,7 +45,7 @@ const CALL_SITE_FILES = [
   MODALS,
   PAUSE_TOGGLES,
   // TASK-008 — convênio (health-insurance) UI, new CToggle/ToggleRow call
-  // sites (per-plan "aceitar"/"cobrar sinal" toggles).
+  // sites (per-plan "aceitar" toggles; the "cobrar sinal" ones left in TASK-085 R U1).
   "app/(site)/configuracao/components/InsuranceSection.tsx",
   "app/(site)/configuracao/components/ProfessionalInsuranceSection.tsx",
 ];

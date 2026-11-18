@@ -26,7 +26,7 @@ export type InsuranceModeState = {
   save: (next: InsuranceMode) => Promise<void>;
   /**
    * Bumped by InsuranceSection after any write to the CLINIC's plan list
-   * (membership toggle, "Cobrar sinal", a new "Outro"). In `clinic_with_
+   * (membership toggle, a new "Outro"). In `clinic_with_
    * exceptions` mode the clinic's list IS ProfessionalInsuranceSection's
    * `selectable` — without this, a professional's panel would keep showing
    * the catalog as it was when IT last mounted, missing a plan the clinic

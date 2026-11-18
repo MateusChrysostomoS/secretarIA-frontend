@@ -4,7 +4,7 @@
 //
 // Unlike every other field on this page, convênio has NO draft state and NO
 // "Salvar configuração" step: every action here (choosing a mode, ticking a
-// catalog plan, toggling "Cobrar sinal", registering "Outro") calls its own
+// catalog plan, registering "Outro") calls its own
 // hub endpoint immediately and repaints from the response — the same
 // house style as ServiceEditorModal's createService/updateService, and for
 // the same reason the backend forces it: `PUT /tenants/me/config` no longer
@@ -15,8 +15,9 @@
 //                              modo padrão silencioso" — nothing else shows
 //                              until the clinic picks one and saves it.
 //   "shared" |
-//   "clinic_with_exceptions" -> catalog multi-select + "Cobrar sinal" per row
-//                               + the "Outro" custom-plan form.
+//   "clinic_with_exceptions" -> catalog multi-select + the "Outro" custom-plan
+//                               form. No sinal switch per convênio (TASK-085 R
+//                               D-R12: a convênio never exempts the sinal).
 //   "independent"            -> this whole block hides (SPEC §5.1): each
 //                               professional picks their own list instead —
 //                               see ProfessionalInsuranceSection.
@@ -27,13 +28,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { Btn, Field, TextArea, TextInput } from "../../_shared/ui";
 import { CToggle } from "./CToggle";
-import { ToggleRow } from "./ToggleRow";
 import {
   createTenantCustomInsurancePlan,
   HubApiError,
   getInsuranceCatalog,
   getInsurancePlans,
-  patchInsurancePlanDeposit,
   putInsurancePlans,
   type InsuranceCatalogEntryWire,
   type InsuranceMode,
@@ -55,11 +54,23 @@ function limitMessageOr(e: unknown, fallback: string): string {
   return e instanceof HubApiError && e.code === CATALOG_LIMIT_EXCEEDED_CODE ? e.message : fallback;
 }
 
-// The fixed disclaimer required by SPEC §5.1/§6 — always visible next to the
-// deposit toggles, in both the clinic and the professional widgets.
-export const INSURANCE_DEPOSIT_SCOPE_NOTE =
-  "Vale só para agendamentos feitos pelos botões do WhatsApp e do Portal — não afeta o " +
-  "agendamento manual no hub nem a conversa livre com a IA.";
+// TASK-085 R D-R12 (owner, 2026-11-18): a convênio never exempts the sinal — the
+// per-convênio sinal switch (and the note about its scope) is gone; the
+// clinic is told once, in plain words (same sentence as Brain-Message-Frontend's Contexto).
+export const INSURANCE_DEPOSIT_NOTE =
+  "Com o sinal (Pix) ligado, toda consulta paga o sinal, com qualquer convênio ou particular.";
+
+/** Body for PUT /tenants/me/insurance-plans: the catalog-backed subset, ids only (no sinal flag). */
+export function catalogPlansBody(
+  plans: Pick<InsurancePlanWire, "is_custom" | "catalog_id">[],
+  catalogId: string,
+  checked: boolean,
+): { catalog_id: string }[] {
+  const rest = plans
+    .filter((p) => !p.is_custom && p.catalog_id && p.catalog_id !== catalogId)
+    .map((p) => ({ catalog_id: p.catalog_id as string }));
+  return checked ? [...rest, { catalog_id: catalogId }] : rest;
+}
 
 const MODE_OPTIONS: { value: InsuranceMode; label: string; blurb: string }[] = [
   {
@@ -101,23 +112,19 @@ export function InsuranceSection({ session, readOnly, insuranceMode }: Insurance
   const [loadError, setLoadError] = useState(false);
   const [search, setSearch] = useState("");
 
-  // Whether ANY write to the catalog-linked plan list (membership PUT or a
-  // per-row "Cobrar sinal" PATCH) is in flight. Disables the WHOLE list, not
-  // just the touched row (Reviewer MEDIUM-1): `toggleCatalogPlan`'s PUT is a
-  // full-replace built from the current in-memory `plans`, including every
-  // OTHER row's `charge_deposit` — a concurrent PATCH on a different row
-  // (or a second membership toggle before the first's response lands) would
-  // race with it, and whichever response lands last would silently overwrite
-  // the other's change. Disabling the whole list while either kind of write
-  // is in flight makes the second action physically impossible until the
-  // first has actually landed, removing the race instead of narrowing it.
+  // Whether a write to the catalog-linked plan list (membership PUT) is in
+  // flight. Disables the WHOLE list, not just the touched row (Reviewer
+  // MEDIUM-1): `toggleCatalogPlan`'s PUT is a full-replace built from the
+  // current in-memory `plans` — a second membership toggle before the first's
+  // response lands would race with it, and whichever response lands last would
+  // silently overwrite the other's change. Disabling the whole list while a
+  // write is in flight makes the second action impossible until the first lands.
   const [listSaving, setListSaving] = useState(false);
   const [rowError, setRowError] = useState<string | null>(null);
 
   const [showOtherForm, setShowOtherForm] = useState(false);
   const [otherName, setOtherName] = useState("");
   const [otherNote, setOtherNote] = useState("");
-  const [otherDeposit, setOtherDeposit] = useState(true);
   const [otherSaving, setOtherSaving] = useState(false);
   const [otherError, setOtherError] = useState<string | null>(null);
 
@@ -167,11 +174,7 @@ export function InsuranceSection({ session, readOnly, insuranceMode }: Insurance
     if (!session || !plans) return;
     setRowError(null);
     setListSaving(true);
-    const nextCatalogPlans = (plans ?? [])
-      .filter((p) => !p.is_custom && p.catalog_id)
-      .filter((p) => p.catalog_id !== entry.id)
-      .map((p) => ({ catalog_id: p.catalog_id as string, charge_deposit: p.charge_deposit }));
-    if (checked) nextCatalogPlans.push({ catalog_id: entry.id, charge_deposit: true });
+    const nextCatalogPlans = catalogPlansBody(plans ?? [], entry.id, checked);
     try {
       const updated = await putInsurancePlans(session, nextCatalogPlans);
       setPlans(updated);
@@ -181,21 +184,6 @@ export function InsuranceSection({ session, readOnly, insuranceMode }: Insurance
     } catch (e) {
       console.error("secretaria configuracao: failed to update clinic insurance plans", e);
       setRowError(limitMessageOr(e, "Não foi possível salvar essa mudança agora. Tente novamente."));
-    } finally {
-      setListSaving(false);
-    }
-  }
-
-  async function toggleChargeDeposit(plan: InsurancePlanWire, next: boolean) {
-    if (!session) return;
-    setRowError(null);
-    setListSaving(true);
-    try {
-      const updated = await patchInsurancePlanDeposit(session, plan.id, next);
-      setPlans((prev) => (prev ?? []).map((p) => (p.id === updated.id ? updated : p)));
-    } catch (e) {
-      console.error("secretaria configuracao: failed to toggle charge_deposit", e);
-      setRowError("Não foi possível salvar essa mudança agora. Tente novamente.");
     } finally {
       setListSaving(false);
     }
@@ -218,14 +206,12 @@ export function InsuranceSection({ session, readOnly, insuranceMode }: Insurance
       const created = await createTenantCustomInsurancePlan(session, {
         custom_name: otherName.trim(),
         custom_payment_note: otherNote.trim(),
-        charge_deposit: otherDeposit,
       });
       setPlans((prev) => [...(prev ?? []), created]);
       insuranceMode.notifyPlansChanged();
       setShowOtherForm(false);
       setOtherName("");
       setOtherNote("");
-      setOtherDeposit(true);
     } catch (e) {
       console.error("secretaria configuracao: failed to create custom insurance plan", e);
       setOtherError(limitMessageOr(e, "Não foi possível salvar esse convênio agora. Tente novamente."));
@@ -413,7 +399,6 @@ export function InsuranceSection({ session, readOnly, insuranceMode }: Insurance
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {filteredCatalog.map((entry) => {
               const checked = catalogPlanIds.has(entry.id);
-              const planRow = (plans ?? []).find((p) => p.catalog_id === entry.id);
               return (
                 <div
                   key={entry.id}
@@ -432,14 +417,6 @@ export function InsuranceSection({ session, readOnly, insuranceMode }: Insurance
                     />
                     <span style={{ fontSize: 13.5, color: "var(--ink)" }}>{entry.name}</span>
                   </div>
-                  {checked && planRow && (
-                    <ToggleRow
-                      on={planRow.charge_deposit}
-                      onChange={(v) => toggleChargeDeposit(planRow, v)}
-                      title={"Cobrar sinal (Pix) — " + entry.name}
-                      disabled={readOnly || listSaving}
-                    />
-                  )}
                 </div>
               );
             })}
@@ -468,12 +445,6 @@ export function InsuranceSection({ session, readOnly, insuranceMode }: Insurance
                   {plan.custom_payment_note && (
                     <div style={{ fontSize: 12, color: "var(--ink-faint)" }}>{plan.custom_payment_note}</div>
                   )}
-                  <ToggleRow
-                    on={plan.charge_deposit}
-                    onChange={(v) => toggleChargeDeposit(plan, v)}
-                    title={"Cobrar sinal (Pix) — " + plan.name}
-                    disabled={readOnly || listSaving}
-                  />
                 </div>
               ))}
             </div>
@@ -487,7 +458,7 @@ export function InsuranceSection({ session, readOnly, insuranceMode }: Insurance
 
           {(customPlans.length > 0 || filteredCatalog.some((e) => catalogPlanIds.has(e.id))) && (
             <p style={{ fontSize: 11.5, color: "var(--ink-faint)", margin: 0, lineHeight: 1.5 }}>
-              {INSURANCE_DEPOSIT_SCOPE_NOTE}
+              {INSURANCE_DEPOSIT_NOTE}
             </p>
           )}
 
@@ -523,12 +494,6 @@ export function InsuranceSection({ session, readOnly, insuranceMode }: Insurance
                   disabled={readOnly || otherSaving}
                 />
               </Field>
-              <ToggleRow
-                on={otherDeposit}
-                onChange={setOtherDeposit}
-                title="Cobrar sinal (Pix) para esse convênio"
-                disabled={readOnly || otherSaving}
-              />
               {otherError && (
                 <p role="alert" style={{ fontSize: 12.5, color: "var(--danger, #c0392b)", margin: 0 }}>
                   {otherError}

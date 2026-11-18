@@ -39,7 +39,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Btn, Field, TextArea, TextInput } from "../../_shared/ui";
 import { CToggle } from "./CToggle";
-import { ToggleRow } from "./ToggleRow";
 import {
   HUB_ERROR_INSURANCE_MODE_NOT_APPLICABLE,
   HubApiError,
@@ -92,7 +91,6 @@ export function ProfessionalInsuranceSection({
   const [showOtherForm, setShowOtherForm] = useState(false);
   const [otherName, setOtherName] = useState("");
   const [otherNote, setOtherNote] = useState("");
-  const [otherDeposit, setOtherDeposit] = useState(true);
   const [otherSaving, setOtherSaving] = useState(false);
   const [otherError, setOtherError] = useState<string | null>(null);
 
@@ -265,7 +263,6 @@ export function ProfessionalInsuranceSection({
       await createProfessionalCustomInsurancePlan(session, professionalId, {
         custom_name: otherName.trim(),
         custom_payment_note: otherNote.trim(),
-        charge_deposit: otherDeposit,
       });
       // The plan was created for the professionalId captured above regardless
       // of what happens next — but if the panel has since moved on to a
@@ -279,7 +276,6 @@ export function ProfessionalInsuranceSection({
       setShowOtherForm(false);
       setOtherName("");
       setOtherNote("");
-      setOtherDeposit(true);
     } catch (e) {
       if (requestGenerationRef.current !== generation) return;
       console.error("secretaria configuracao: failed to create professional custom insurance plan", e);
@@ -350,14 +346,8 @@ export function ProfessionalInsuranceSection({
         </p>
       )}
 
-      {/* No "Cobrar sinal (Pix)" disclaimer here (Reviewer MEDIUM-3): unlike
-          InsuranceSection, this panel has NO deposit toggle at all — there is
-          no PATCH endpoint for a professional's own plan `charge_deposit`
-          (Decision 2, header comment). A deposit-scope note next to nothing
-          the reader can act on would raise "cobrar sinal de quê, aqui?"
-          instead of answering it; the deposit policy for these plans is
-          whatever the clinic (or, for a professional's own "Outro", the
-          value picked once at creation below) already set. */}
+      {/* No sinal switch here: a convênio never exempts the sinal (TASK-085 R
+          D-R12). The clinic-level note in InsuranceSection says it once. */}
 
       {/* "Outro" is a professional-scoped affordance only in independent mode
           (SPEC §5.2) — clinic_with_exceptions has no per-professional custom
@@ -388,12 +378,6 @@ export function ProfessionalInsuranceSection({
               disabled={readOnly || otherSaving}
             />
           </Field>
-          <ToggleRow
-            on={otherDeposit}
-            onChange={setOtherDeposit}
-            title="Cobrar sinal (Pix) para esse convênio"
-            disabled={readOnly || otherSaving}
-          />
           {otherError && (
             <p role="alert" style={{ fontSize: 12, color: "var(--danger, #c0392b)", margin: 0 }}>
               {otherError}

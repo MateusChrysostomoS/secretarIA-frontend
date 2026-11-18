@@ -1086,7 +1086,8 @@ export type InsurancePlanWire = {
   name: string;
   is_custom: boolean;
   custom_payment_note: string | null;
-  charge_deposit: boolean;
+  // No `charge_deposit` (TASK-085 R D-R12): a convênio never exempts the sinal; the
+  // server may still send a constant `true` for one release — ignored.
 };
 
 // GET /tenants/me/insurance-plans — the clinic's own enabled list (catalog +
@@ -1102,7 +1103,7 @@ export function getInsurancePlans(session: Session): Promise<InsurancePlanWire[]
 // GET, i.e. it still includes the untouched custom rows.
 export function putInsurancePlans(
   session: Session,
-  plans: { catalog_id: string; charge_deposit?: boolean }[],
+  plans: { catalog_id: string }[],
 ): Promise<InsurancePlanWire[]> {
   return hubFetch<InsurancePlanWire[]>(session, "/tenants/me/insurance-plans", {
     method: "PUT",
@@ -1112,34 +1113,17 @@ export function putInsurancePlans(
 
 // POST /tenants/me/insurance-plans/custom — the clinic's "Outro" convênio:
 // a name + an explanation of how payment works for it, shown to the patient
-// at booking confirmation (and again with the Pix deposit request, when
-// `charge_deposit` is true). 409 `insurance_mode_not_applicable` if the
+// at booking confirmation (and again with the Pix deposit request). 409
+// `insurance_mode_not_applicable` if the
 // clinic is in `independent` mode or has not chosen one yet — callers must
 // not offer this button in those states.
 export function createTenantCustomInsurancePlan(
   session: Session,
-  payload: { custom_name: string; custom_payment_note: string; charge_deposit?: boolean },
+  payload: { custom_name: string; custom_payment_note: string },
 ): Promise<InsurancePlanWire> {
   return hubFetch<InsurancePlanWire>(session, "/tenants/me/insurance-plans/custom", {
     method: "POST",
     body: JSON.stringify(payload),
-  });
-}
-
-// PATCH /tenants/me/insurance-plans/{id} — toggles "Cobrar sinal (Pix)" for
-// ONE row (catalog-backed or custom). The only per-row write this contract
-// offers; there is no equivalent for a PROFESSIONAL's own plan in
-// `independent` mode (set once at creation, via the custom-plan POST below —
-// see ProfessionalInsuranceSection for why catalog-direct picks in that mode
-// keep the server default instead of exposing a toggle nothing can persist).
-export function patchInsurancePlanDeposit(
-  session: Session,
-  planId: string,
-  chargeDeposit: boolean,
-): Promise<InsurancePlanWire> {
-  return hubFetch<InsurancePlanWire>(session, `/tenants/me/insurance-plans/${planId}`, {
-    method: "PATCH",
-    body: JSON.stringify({ charge_deposit: chargeDeposit }),
   });
 }
 
@@ -1201,7 +1185,7 @@ export function putProfessionalInsurancePlans(
 export function createProfessionalCustomInsurancePlan(
   session: Session,
   professionalId: string,
-  payload: { custom_name: string; custom_payment_note: string; charge_deposit?: boolean },
+  payload: { custom_name: string; custom_payment_note: string },
 ): Promise<InsurancePlanWire> {
   return hubFetch<InsurancePlanWire>(
     session,
