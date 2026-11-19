@@ -192,7 +192,7 @@ ver `portal-role-home` §4.
       família de apps é assim que incidentes nasceram.
 - [x] ~~`NEXT_PUBLIC_SECRETARIA_APP_BASE_URL` vazia no brain-frontend~~ — **RESOLVIDO
       2026-08-29.** O `ARG` no `Dockerfile` agora tem a origem real
-      (`https://secretaria-secretaria-frontend.cpux9k.easypanel.host`, confirmada pelo
+      (`https://secretaria-secretaria-frontend.opc9rk.easypanel.host`, confirmada pelo
       usuário), mesmo padrão que resolveu o `..._HUB_BASE_URL` em 2026-07-29. Não confunda
       as duas: HUB é a **API** da secretarIA, APP é o **site**. Provado localmente que assa
       no bundle — a origem e `configuracao?secao=prof` aparecem no chunk
@@ -201,8 +201,8 @@ ver `portal-role-home` §4.
       trocar no painel do EasyPanel sem rebuild não faz nada.
 - [x] ~~Conferir o `CORS_ALLOW_ORIGINS` do brain-api antes de confiar no link~~ —
       **CONFIRMADO AO VIVO 2026-08-29.** Preflight `OPTIONS` em
-      `secretaria-brain-api.cpux9k.easypanel.host/auth/token` com
-      `Origin: https://secretaria-secretaria-frontend.cpux9k.easypanel.host` devolve **200**
+      `secretaria-brain-api.opc9rk.easypanel.host/auth/token` com
+      `Origin: https://secretaria-secretaria-frontend.opc9rk.easypanel.host` devolve **200**
       com o `Access-Control-Allow-Origin` correto. O bloqueio de 2026-08-21 (preflight 400,
       que derrubava TODO login vindo daquele domínio) foi corrigido. Guarde o comando: é o
       diagnóstico certo pra "erro genérico ao conectar" vindo de um domínio irmão, e essa

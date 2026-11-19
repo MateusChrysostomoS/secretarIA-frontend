@@ -60,7 +60,7 @@ virou **`/api`** — um path, não uma origem. O browser passa a falar com uma o
 
 **O prefixo `__Host-`** prende o cookie a um host só (proíbe `Domain`, exige `Path=/` e
 `Secure`). Isso é concreto aqui, não teórico: todo serviço da malha vive sob um
-`*.cpux9k.easypanel.host` **compartilhado**, e sem o prefixo um vizinho poderia setar
+`*.opc9rk.easypanel.host` **compartilhado**, e sem o prefixo um vizinho poderia setar
 `Domain=<pai>` e sombrear o cookie (session fixation). O preço é não poder estreitar o
 `Path` pra `/api/auth` — o que também é uma vantagem: a brain-api não precisa saber onde foi
 montado o proxy.
@@ -219,7 +219,7 @@ frontend antigo).
 - **Remover a perna do corpo JSON** — `refresh_token` na resposta e nos bodies de
   `/auth/refresh` e `/auth/logout`. **Sessão futura separada**, só depois dos dois frontends
   confirmados estáveis em produção por um tempo.
-- **CSP `connect-src`:** a origem `https://secretaria-brain-api.cpux9k.easypanel.host` virou
+- **CSP `connect-src`:** a origem `https://secretaria-brain-api.opc9rk.easypanel.host` virou
   permissão morta no `nginx.conf` deste repo. Fica de propósito enquanto a migração está em
   voo (é o caminho de rollback); remover junto com a perna do corpo.
 - **`brain-frontend` continua sem hardening de nginx** (headers, 404 real, robots.txt) — foi
