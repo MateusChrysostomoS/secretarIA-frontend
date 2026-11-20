@@ -72,18 +72,14 @@ export function catalogPlansBody(
   return checked ? [...rest, { catalog_id: catalogId }] : rest;
 }
 
-const MODE_OPTIONS: { value: InsuranceMode; label: string; blurb: string }[] = [
+// Only the two SELECTABLE modes. The third one ("clinic_with_exceptions") was retired
+// (TASK-086, owner decision 2026-11-16) and the API answers 422 when it is chosen, so it is no
+// longer offered here. A clinic that still carries it is READ as before (see the effects below).
+export const MODE_OPTIONS: { value: InsuranceMode; label: string; blurb: string }[] = [
   {
     value: "shared",
     label: "Compartilhado",
     blurb: "Um único conjunto de convênios vale para todos os profissionais da clínica.",
-  },
-  {
-    value: "clinic_with_exceptions",
-    label: "Clínica com exceção",
-    blurb:
-      "A clínica define o conjunto de convênios; cada profissional pode restringir o próprio, " +
-      "dentro dele.",
   },
   {
     value: "independent",
