@@ -16,7 +16,7 @@ o que foi aprendido aqui virou a skill `TECH/.claude/skills/static-export-nginx-
 
 ## 1. O que estava errado, medido em produção
 
-`curl` contra `https://secretaria-secretaria-frontend.cpux9k.easypanel.host` em 30/08:
+`curl` contra `https://secretaria-secretaria-frontend.opc9rk.easypanel.host` em 30/08:
 
 | Verificação | Antes |
 | --- | --- |
