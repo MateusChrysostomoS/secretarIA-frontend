@@ -234,4 +234,6 @@ Rules:
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
 
-TASK-082: contadores e limite do catálogo (40 por profissional, 120 por clínica, 60 convênios) na Configuração; mesclado no `main` local, sem deploy: `docs/CHECKPOINT_limites_catalogo.md`.
+TASK-082: contadores e limite do catálogo (40 por profissional, 120 por clínica, 60 convênios) na Configuração; mesclado no `main` local, sem deploy: `docs/CHECKPOINT_limites_catalogo.md`. **Obsoleto desde a TASK-092** (a tela foi apagada).
+
+TASK-092 (2026-11-23): a **Configuração antiga foi aposentada** — `/configuracao` só redireciona para o Portal (`PLATFORM_LOGIN_HREF`); quem configura a clínica é o Portal (Contexto). Branch `task/TASK-092-site-vitrine`, LOCAL, sem push/deploy: `docs/CHECKPOINT_configuracao_aposentada.md` (inclui a lista do que ainda existe além da vitrine). Referências a `app/(site)/configuracao/` neste arquivo e nos prompts acima são históricas.

@@ -7,15 +7,19 @@
 // webhook can lag behind the redirect, so this NEVER assumes "ready" on the
 // first load. The visitor is normally ALREADY logged in (registration saved a
 // session at the first card, which survives the Stripe round-trip in the same
-// tab), so once ready this just routes into the portal; the one-time
+// tab), so once ready this just sends them to the Portal (PLATFORM_LOGIN_HREF —
+// TASK-092: the clinic is configured there, this site no longer has a
+// configuration screen; the Portal asks for the login again because the
+// refresh cookie is host-bound to this site); the one-time
 // onboarding-token exchange is only a FALLBACK for finishing checkout in a
 // different browser/tab that never got that session. Wrapped in Suspense
 // because useSearchParams requires it (same pattern as /cadastro).
 
 import { Suspense, useEffect, useState, type ReactNode } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { LOGIN_ROUTE } from "@/lib/portal-routes";
+import { PLATFORM_LOGIN_HREF } from "@/lib/platform-links";
 import { BrandGlyph } from "../../_components/BrandGlyph";
 import {
   exchangeOnboardingToken,
@@ -55,7 +59,6 @@ export default function CheckoutSucessoPage() {
 }
 
 function CheckoutSucessoInner() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const sessionId = searchParams.get("session_id");
   // Cortesia: veio de um cupom resgatado, não de um pagamento. Não existe
@@ -110,7 +113,7 @@ function CheckoutSucessoInner() {
           // That second case is why this awaits: the redirect through Stripe is a
           // full page load, so memory is empty on the way back.
           if (getSession() ?? (await ensureSession())) {
-            router.replace("/configuracao");
+            window.location.replace(PLATFORM_LOGIN_HREF);
           } else if (status.onboarding_token) {
             // Fallback (different browser/tab): trade the LATEST one-time token for a
             // session. Never reuse a token from an earlier poll.
@@ -119,7 +122,7 @@ function CheckoutSucessoInner() {
                 status.onboarding_token,
               );
               saveSession(session);
-              router.replace("/configuracao");
+              window.location.replace(PLATFORM_LOGIN_HREF);
             } catch {
               setExchangeFailed(true);
             }
@@ -166,7 +169,7 @@ function CheckoutSucessoInner() {
           setView("ready-already-claimed");
         } else {
           setView("ready-secretaria");
-          router.replace("/configuracao");
+          window.location.replace(PLATFORM_LOGIN_HREF);
         }
       })();
       return () => {
@@ -181,7 +184,7 @@ function CheckoutSucessoInner() {
       cancelled = true;
       clearInterval(intervalId);
     };
-  }, [sessionId, cortesia, router]);
+  }, [sessionId, cortesia]);
 
   return <CheckoutShell>{renderView(view, exchangeFailed)}</CheckoutShell>;
 }

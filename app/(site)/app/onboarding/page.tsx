@@ -16,6 +16,7 @@ import { ThemeToggle } from "../../_components/ThemeToggle";
 import { clearSession, isSessionExpired, usePortalGuard } from "../../_components/usePortalGuard";
 import { PortalAccessNotice } from "../../_components/PortalAccessNotice";
 import { LOGIN_ROUTE, PORTAL_HOME } from "@/lib/portal-routes";
+import { PLATFORM_LOGIN_HREF } from "@/lib/platform-links";
 import {
   getDoctorOnboarding,
   logout,
@@ -197,9 +198,10 @@ export default function OnboardingPage() {
                         : "Estamos sincronizando o histórico do seu WhatsApp Business — isso pode levar algumas horas. Mantenha o Business App aberto e o celular desbloqueado enquanto isso."}
                     </p>
                   </div>
-                  <Link href="/configuracao" className="btn btn--primary btn--sm">
+                  {/* TASK-092: the Portal is where the clinic is configured now. */}
+                  <a href={PLATFORM_LOGIN_HREF} className="btn btn--primary btn--sm">
                     Concluir configuração
-                  </Link>
+                  </a>
                 </div>
               </div>
             )}

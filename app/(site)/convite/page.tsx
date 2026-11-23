@@ -14,7 +14,7 @@
 // Wrapped in Suspense because useSearchParams requires it.
 
 import { Suspense, useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { BrandGlyph } from "../_components/BrandGlyph";
 import { SetPasswordForm } from "./_components/SetPasswordForm";
@@ -26,6 +26,7 @@ import {
   type Session,
 } from "@/lib/manage-api";
 import { LOGIN_ROUTE } from "@/lib/portal-routes";
+import { PLATFORM_LOGIN_HREF } from "@/lib/platform-links";
 import { stripQueryParamFromUrl } from "@/lib/url-token";
 import "../checkout/checkout.css";
 
@@ -40,7 +41,6 @@ export default function ConvitePage() {
 }
 
 function ConviteInner() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   // Captured ONCE, on the first client render: the effect below wipes ?token=
   // out of the address bar, and this screen stays open through the whole
@@ -83,7 +83,9 @@ function ConviteInner() {
       // half-finished invite (token burned, no password) should never leave
       // a usable session behind.
       saveSession(session);
-      router.replace("/configuracao");
+      // TASK-092: the clinic is configured in the Portal now; this site has no
+      // configuration screen. Full navigation — the Portal is another origin.
+      window.location.replace(PLATFORM_LOGIN_HREF);
     } catch (e) {
       const status = e instanceof ManageApiError ? e.status : 0;
       setSaveError(

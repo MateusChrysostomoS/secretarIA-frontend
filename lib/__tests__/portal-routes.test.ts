@@ -216,7 +216,7 @@ describe("isSamePath", () => {
   it("does not match a different route or a nested one", () => {
     // /agenda is still a real route — it just stopped being the home.
     expect(isSamePath("/agenda/", "/inicio")).toBe(false);
-    expect(isSamePath("/configuracao/", "/inicio")).toBe(false);
+    expect(isSamePath("/entrar/", "/inicio")).toBe(false);
     expect(isSamePath("/inicio/detalhe/", "/inicio")).toBe(false);
   });
 });

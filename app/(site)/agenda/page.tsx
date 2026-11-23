@@ -24,6 +24,7 @@ import { useRouter } from "next/navigation";
 import { ConfigGapBanner } from "../_components/ConfigGapBanner";
 import { PortalHeader } from "../_components/PortalHeader";
 import { signOut } from "@/lib/sign-out";
+import { PLATFORM_LOGIN_HREF } from "@/lib/platform-links";
 import {
   Icon,
   Btn,
@@ -713,7 +714,7 @@ export default function AgendaPage() {
         <ConfigGapBanner
           session={session}
           enabled={hubCheckReady && !notEntitled}
-          fixHref="/configuracao?secao=prof"
+          fixHref={PLATFORM_LOGIN_HREF}
         />
 
         {/* no session / not entitled / hub unavailable / hub not configured */}

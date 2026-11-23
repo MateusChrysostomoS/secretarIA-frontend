@@ -26,7 +26,8 @@ const read = (rel: string) => readFileSync(path.join(repoRoot, rel), "utf8");
 const HEADER = "app/(site)/_components/PortalHeader.tsx";
 const ENTRY = "app/(auth)/entrar/page.tsx";
 // Unguarded by design: a missing session on these means "stay in demo mode".
-const DEMO_SCREENS = ["app/(site)/agenda/page.tsx", "app/(site)/configuracao/page.tsx"];
+// (TASK-092: /configuracao used to be the second one; it is a redirect stub now.)
+const DEMO_SCREENS = ["app/(site)/agenda/page.tsx"];
 
 describe("logout is offered only where there is a session (ARQ-2)", () => {
   it("PortalHeader takes onLogout as an optional prop", () => {

@@ -23,6 +23,10 @@ secretarIA aplica no backend. Nenhum componente novo: o `Field` do design system
 renderizava o `HelpTip` via a prop `tip`. Testes: 225 verdes. A história completa, os dois
 lados, está em `secretarIA/docs/CHECKPOINT_whatsapp_text_limits.md`.
 
+> **2026-11-23 (TASK-092)** — a tela **`/configuracao` foi aposentada**: hoje é só um
+> redirecionamento para o Portal (`PLATFORM_LOGIN_HREF`); tudo o que este arquivo diz sobre
+> "a Configuração" abaixo é **histórico**. Ver `CHECKPOINT_configuracao_aposentada.md`.
+
 ---
 
 > **2026-08-24** — A Seção 06 de `/configuracao` deixou de ter herança e virou o
@@ -80,7 +84,7 @@ nasce com `InviteTeamMemberModal`, a lista de secretárias e o `Role` de 4 valor
 | `/cadastro` | wizard de signup de 9 passos | `(site)/cadastro/*` |
 | `/checkout/sucesso`, `/checkout/cancelado` | retorno do Stripe | `(site)/checkout/*` |
 | `/agenda` | agenda da clínica | `(site)/secretaria/agenda/*` |
-| `/configuracao` | configuração da secretarIA | `(site)/secretaria/configuracao/*` |
+| `/configuracao` | **aposentada (TASK-092, 2026-11-23)** — só redireciona para o Portal | era `(site)/secretaria/configuracao/*` |
 | `/app/onboarding` | máquina de estado da conexão WhatsApp Coexistence | `(site)/app/onboarding/*` |
 | `/app/reativar` | reativação de assinatura pausada | `(site)/app/reativar/*` |
 | `/calendar/connected` | callback OAuth do Google Calendar | idem |

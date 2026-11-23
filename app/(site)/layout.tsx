@@ -1,5 +1,5 @@
 // SiteLayout — wraps every signed-in / post-purchase route: the agenda
-// (/agenda), the clinic configuration (/configuracao), the signup wizard
+// (/agenda), the /configuracao redirect stub (TASK-092), the signup wizard
 // (/cadastro), the checkout return screens, the WhatsApp connection flow
 // (/app/onboarding), the subscription restart (/app/reativar), the Google
 // Calendar callback (/calendar/connected) and the team invite (/convite).

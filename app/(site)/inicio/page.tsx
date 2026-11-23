@@ -38,6 +38,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 
 import { getDoctorMe, type DoctorMe } from "@/lib/manage-api";
+import { PLATFORM_LOGIN_HREF } from "@/lib/platform-links";
 import { LOGIN_ROUTE, PORTAL_ROLES, canManageClinic } from "@/lib/portal-routes";
 import { signOut } from "@/lib/sign-out";
 
@@ -170,7 +171,7 @@ export default function InicioPage() {
       <ConfigGapBanner
         session={session}
         enabled={me?.entitlements.products.secretaria === true}
-        fixHref="/configuracao?secao=prof"
+        fixHref={PLATFORM_LOGIN_HREF}
       />
       {/* .portal-main carries the design system's page padding and 1100px measure;
           it normally sits in PortalShell's sidebar grid, so centring is ours. */}
@@ -239,8 +240,10 @@ export default function InicioPage() {
             title="Agenda"
             description="Consultas marcadas e disponibilidade da sua clínica."
           />
+          {/* TASK-092: the clinic is configured in the Portal now (this site has no
+              configuration screen any more), so both cards below lead there. */}
           <QuickLink
-            href="/configuracao"
+            href={PLATFORM_LOGIN_HREF}
             icon="sliders"
             title={
               <>
@@ -256,10 +259,9 @@ export default function InicioPage() {
               a plain `session &&` for the same reason. Hiding this card from a
               non-owner would invent a restriction neither layer imposes, and the
               two screens would then disagree about the same affordance.
-              `?secao=prof` lands on the Profissionais section rather than the top
-              of an eight-section page; /configuracao reads that param itself. */}
+              (It used to deep-link `?secao=prof`; the Portal owns the sections now.) */}
           <QuickLink
-            href="/configuracao?secao=prof"
+            href={PLATFORM_LOGIN_HREF}
             icon="users"
             title="Convidar equipe"
             description="Adicione médicos e secretárias ao portal da clínica."
