@@ -13,13 +13,11 @@ tela de cancelado).
 - Rotas: `/cadastro`, `/checkout/sucesso`, `/checkout/cancelado`, `/convite`, `/app/reativar` (e suas pastas, 26 arquivos).
 - Só eles usavam: `app/(site)/_components/CheckoutTrialNotice.tsx`, `app/(site)/_lib/launch.ts` (gate de pré-lançamento
   do cadastro; o gate equivalente continua no `brain-frontend`), a constante `SIGNUP_HREF` (+ teste).
-- `checkout.css` virou `app/(site)/calendar/connected/connected.css` (a única tela viva que o usava).
+- `/calendar/connected` (retorno do Google Agenda) também saiu, por decisão do dono (2026-11-25): o backend da secretarIA volta o navegador para o Portal em `/contexto` (montado a partir de `BRAIN_MESSAGE_PUBLIC_URL`), nunca para este site; o `checkout.css` que ela emprestava foi junto.
 - `app/__tests__/nginx-hardening.test.ts`: tirada a página de convite da lista de telas com token na URL.
 
 ## O que NÃO foi mexido (de propósito)
-- `/calendar/connected` e `/app/onboarding` (WhatsApp) **ficam**: não estavam no pedido; o backend da secretarIA não
-  redireciona mais para `/calendar/connected` (grep em `secretarIA/src` e `brain-api/src` sem resultado), então ela é a
-  próxima candidata a órfã — decidir à parte. `/app/onboarding` segue em uso até a virada do WhatsApp (Plano 3 etapa b).
+- `/app/onboarding` (WhatsApp) **fica**: segue em uso até a virada do WhatsApp (Plano 3 etapa b).
 - `lib/manage-api.ts` (cliente compartilhado + seus testes) fica inteiro; funções que só o cadastro/reativar/convite
   chamavam (`createPublicCheckoutSession`, `getOnboardingStatus`, `restartTestWindow`, `acceptInvite`…) viram código sem
   chamador — limpar depois, com cuidado, junto de `catalogRequiresWhatsappCoexistence`.
@@ -28,7 +26,7 @@ tela de cancelado).
 
 ## Guarda
 `app/__tests__/orphan-screens-removed.test.ts`: as pastas não existem, nenhum arquivo-fonte linka para elas, e as telas
-vivas (`/inicio`, `/agenda`, `/configuracao`, `/entrar`, `/app/onboarding`, `/calendar/connected`, recuperação de
+vivas (`/inicio`, `/agenda`, `/configuracao`, `/entrar`, `/app/onboarding`, recuperação de
 senha) continuam.
 
 ## Validação (2026-11-25)
@@ -44,3 +42,7 @@ o valor em produção (proibido ler variáveis do Easypanel). Conferir antes de 
 
 ## Não provado
 Nada visto no navegador (as telas só deixaram de existir; prova = teste de fonte + build estático).
+
+## Variáveis de ambiente (o que o dono precisa conferir no EasyPanel)
+Ver o relatório `BRAIN/tasks/TASK-093/results/plano1-brain-frontend.md`, seção "Variáveis de ambiente":
+`FRONTEND_BASE_URL` (serviço brain-api) e `BRAIN_MESSAGE_PUBLIC_URL` (brain-api, secretaria_api e secretaria-worker).

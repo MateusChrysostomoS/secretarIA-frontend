@@ -80,7 +80,6 @@ nasce com `InviteTeamMemberModal`, a lista de secretárias e o `Role` de 4 valor
 | `/agenda` | agenda da clínica | `(site)/secretaria/agenda/*` |
 | `/configuracao` | configuração da secretarIA | `(site)/secretaria/configuracao/*` |
 | `/app/onboarding` | máquina de estado da conexão WhatsApp Coexistence | `(site)/app/onboarding/*` |
-| `/calendar/connected` | callback OAuth do Google Calendar | idem |
 | `/esqueci_senha`, `/esqueci_senha/token`, `/esqueci_senha/atualizar_senha` | recuperação de senha (3 passos) | `(SignOut)/esqueci_senha/*` — portado nesta mesma rodada, ver "O que foi portado" |
 
 > **TASK-093 (2026-11-25):** `/cadastro`, `/checkout/sucesso`, `/checkout/cancelado`, `/app/reativar` e
@@ -304,9 +303,9 @@ Gates locais rodados: `tsc.cmd --noEmit` limpo, **120 testes verdes**, `npm run 
       `portal-role-home`); o mesmo `href="/"` existia em `/app/onboarding` e `/app/reativar`
       (chrome `dash-header` idêntico nos dois) e foi corrigido junto. `secretarIA/config.py` e
       `.env.example` foram comentados para deixar claro que o alvo é este app, não o
-      brain-frontend. **Ainda pendente**: atualizar `PORTAL_POST_OAUTH_REDIRECT` no EasyPanel
-      (serviço `secretaria_api`) para a origem deste app e reimplantar os dois — sem isso o
-      fluxo ao vivo continua caindo no brain-frontend.
+      brain-frontend. **Obsoleto (2026-11-25, TASK-093):** esta tela foi apagada e `PORTAL_POST_OAUTH_REDIRECT`
+      nem é mais lida — o código calcula o retorno do Google como `{BRAIN_MESSAGE_PUBLIC_URL}/contexto`
+      (Portal). A variável a conferir no EasyPanel é `BRAIN_MESSAGE_PUBLIC_URL` (secretaria_api e worker).
 - [ ] **Migração `0012_role_taxonomy` ainda não rodou em produção** na brain-api. Até rodar,
       a brain-api pode emitir os papéis legados `tenant_owner`/`tenant_staff` — por isso eles
       continuam aceitos em `PORTAL_ROLES` (com teste cobrindo).

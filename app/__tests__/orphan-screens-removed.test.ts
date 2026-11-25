@@ -35,6 +35,9 @@ describe("orphan screens are gone (TASK-093)", () => {
     "app/(site)/checkout",
     "app/(site)/convite",
     "app/(site)/app/reativar",
+    // Google Calendar return page: the backend sends the browser back to the Portal
+    // (/contexto), built from BRAIN_MESSAGE_PUBLIC_URL, never to this site.
+    "app/(site)/calendar",
   ])("%s no longer exists", (dir) => {
     expect(exists(dir)).toBe(false);
   });
@@ -59,7 +62,6 @@ describe("orphan screens are gone (TASK-093)", () => {
 describe("what is still live keeps working (TASK-093)", () => {
   it.each([
     "app/(site)/app/onboarding/page.tsx",
-    "app/(site)/calendar/connected/page.tsx",
     "app/(site)/inicio/page.tsx",
     "app/(site)/agenda/page.tsx",
     "app/(site)/configuracao/page.tsx",
@@ -67,11 +69,5 @@ describe("what is still live keeps working (TASK-093)", () => {
     "app/(auth)/esqueci_senha/token/page.tsx",
   ])("%s is still there", (file) => {
     expect(exists(file)).toBe(true);
-  });
-
-  it("/calendar/connected owns its stylesheet instead of borrowing the checkout one", () => {
-    const page = read("app/(site)/calendar/connected/page.tsx");
-    expect(page).not.toMatch(/checkout\//);
-    expect(exists("app/(site)/calendar/connected/connected.css")).toBe(true);
   });
 });
