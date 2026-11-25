@@ -5,8 +5,7 @@
 // point at (both the tenant-level and per-professional Calendar connect flows
 // redirect here after the Google consent round-trip). Reads `?status=` (and an
 // optional `?reason=` for the error case) and shows the result + a button back
-// to PORTAL_HOME. Wrapped in Suspense because useSearchParams requires it
-// (same pattern as /checkout/sucesso).
+// to PORTAL_HOME. Wrapped in Suspense because useSearchParams requires it.
 //
 // brain-frontend has its own copy of this same route, left over from before
 // the 2026-08-14 domain split — PORTAL_POST_OAUTH_REDIRECT must point here
@@ -15,8 +14,8 @@
 // Not gated by usePortalGuard: the Calendar connect button only exists on an
 // already-authenticated screen (/configuracao), but this landing page reads
 // nothing from the session itself, so it stays unguarded and presentational —
-// same pattern as /checkout/sucesso, /checkout/cancelado, /convite. If the
-// session did not survive the round-trip, PORTAL_HOME's own guard sends the
+// the Stripe return pages and the team invite (all on the Brain now) work the
+// same way. If the session did not survive the round-trip, PORTAL_HOME's own guard sends the
 // user to login when they click through.
 
 import { Suspense } from "react";
@@ -24,7 +23,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { BrandGlyph } from "../../_components/BrandGlyph";
 import { PORTAL_HOME } from "@/lib/portal-routes";
-import "../../checkout/checkout.css";
+import "./connected.css";
 
 export default function CalendarConnectedPage() {
   return (

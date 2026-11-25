@@ -9,7 +9,6 @@ import {
   LOGIN_ROUTE,
   PORTAL_HOME,
   PORTAL_ROLES,
-  SIGNUP_HREF,
   UNKNOWN_ROLE_MESSAGE,
   canManageClinic,
   isSamePath,
@@ -221,15 +220,3 @@ describe("isSamePath", () => {
   });
 });
 
-describe("SIGNUP_HREF", () => {
-  it("carries a plan id resolvePlan can accept", () => {
-    // resolvePlan() returns null without a `plan` param and renders "Plano não
-    // encontrado" — the entry screen's contratar button must never do that.
-    const query = new URLSearchParams(SIGNUP_HREF.split("?")[1] ?? "");
-    expect(query.get("plan")).toBe("secretaria_basico");
-  });
-
-  it("points at the signup wizard", () => {
-    expect(SIGNUP_HREF.startsWith("/cadastro?")).toBe(true);
-  });
-});

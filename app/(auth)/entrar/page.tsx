@@ -11,9 +11,10 @@
 //
 // The slot below the card used to send a new clinic to the signup wizard
 // ("Contratar secretarIA" → /cadastro). It now sends them to the landing
-// instead: /cadastro sells the WhatsApp plan whose billing is on hold, and the
-// landing is where a new clinic talks to the team. SIGNUP_HREF itself is kept
-// (checkout/cancelado still uses it).
+// instead: signup and payment live on the Brain (brain-frontend,
+// /secretaria/cadastro), whose WhatsApp plan billing is on hold, and the
+// landing is where a new clinic talks to the team. This site has no signup of
+// its own any more (removed in TASK-093).
 //
 // Authentication itself is unchanged: POST /auth/token against brain-api via
 // lib/manage-api.login(), which is the identity authority for every Brain
