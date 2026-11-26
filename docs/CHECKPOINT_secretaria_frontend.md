@@ -70,22 +70,23 @@ da rodada do papel `secretary` (ver `brain-frontend/docs/CHECKPOINT_secretary_ro
 Isso foi deliberado — aquele prompt rodou primeiro, como recomendado, então o clone já
 nasce com `InviteTeamMemberModal`, a lista de secretárias e o `Role` de 4 valores.
 
-## Mapa de rotas (14 + `_not-found`, todas estáticas)
+## Mapa de rotas (todas estáticas; atualizado 2026-11-25, TASK-093)
 
 | Rota | O que é | Origem no brain-frontend |
 |---|---|---|
 | `/` | **site público do produto** (landing) — desde 2026-10-19 | `app/(marketing)/page.tsx`, NOVO |
 | `/entrar` | **login** do hub (era `/` até 2026-10-19) | composição NOVA (ver abaixo) |
 | `/inicio` | **home do portal** (`PORTAL_HOME`) — nome da clínica + cards pro resto do app | modelada em `(site)/doctor/dashboard`, adicionada em 2026-08-23 (ver decisão nº7) |
-| `/cadastro` | wizard de signup de 9 passos | `(site)/cadastro/*` |
-| `/checkout/sucesso`, `/checkout/cancelado` | retorno do Stripe | `(site)/checkout/*` |
 | `/agenda` | agenda da clínica | `(site)/secretaria/agenda/*` |
 | `/configuracao` | configuração da secretarIA | `(site)/secretaria/configuracao/*` |
 | `/app/onboarding` | máquina de estado da conexão WhatsApp Coexistence | `(site)/app/onboarding/*` |
-| `/app/reativar` | reativação de assinatura pausada | `(site)/app/reativar/*` |
-| `/calendar/connected` | callback OAuth do Google Calendar | idem |
-| `/convite` | aceite de convite de profissional/secretária | `(site)/convite/*` |
 | `/esqueci_senha`, `/esqueci_senha/token`, `/esqueci_senha/atualizar_senha` | recuperação de senha (3 passos) | `(SignOut)/esqueci_senha/*` — portado nesta mesma rodada, ver "O que foi portado" |
+
+> **TASK-093 (2026-11-25):** `/cadastro`, `/checkout/sucesso`, `/checkout/cancelado`, `/app/reativar` e
+> `/convite` **foram apagados deste site** (eram órfãos: nada linkava para eles e todas as URLs que a
+> brain-api emite apontam para o `brain-frontend`). Cadastro e pagamento vivem na Brain, em
+> `/secretaria/cadastro` e `/secretaria/checkout/*`. Detalhes em `CHECKPOINT_site_vitrine_telas_orfas.md`.
+> As linhas históricas acima sobre essas telas ficam como história, não como mapa.
 
 O prefixo `/secretaria` foi removido — este app inteiro **é** a secretarIA, então
 `/secretaria/agenda` virou `/agenda` e `/secretaria/configuracao` virou `/configuracao`.
@@ -302,9 +303,9 @@ Gates locais rodados: `tsc.cmd --noEmit` limpo, **120 testes verdes**, `npm run 
       `portal-role-home`); o mesmo `href="/"` existia em `/app/onboarding` e `/app/reativar`
       (chrome `dash-header` idêntico nos dois) e foi corrigido junto. `secretarIA/config.py` e
       `.env.example` foram comentados para deixar claro que o alvo é este app, não o
-      brain-frontend. **Ainda pendente**: atualizar `PORTAL_POST_OAUTH_REDIRECT` no EasyPanel
-      (serviço `secretaria_api`) para a origem deste app e reimplantar os dois — sem isso o
-      fluxo ao vivo continua caindo no brain-frontend.
+      brain-frontend. **Obsoleto (2026-11-25, TASK-093):** esta tela foi apagada e `PORTAL_POST_OAUTH_REDIRECT`
+      nem é mais lida — o código calcula o retorno do Google como `{BRAIN_MESSAGE_PUBLIC_URL}/contexto`
+      (Portal). A variável a conferir no EasyPanel é `BRAIN_MESSAGE_PUBLIC_URL` (secretaria_api e worker).
 - [ ] **Migração `0012_role_taxonomy` ainda não rodou em produção** na brain-api. Até rodar,
       a brain-api pode emitir os papéis legados `tenant_owner`/`tenant_staff` — por isso eles
       continuam aceitos em `PORTAL_ROLES` (com teste cobrindo).
@@ -320,7 +321,11 @@ Gates locais rodados: `tsc.cmd --noEmit` limpo, **120 testes verdes**, `npm run 
       anamnese (`403 secretary_precheck_not_allowed` na brain-api). Quem for implementar:
       esconda de `role === "secretary"`, do mesmo jeito que `/doctor/anamneses` é escondido no
       brain-frontend.
-- [ ] **Decidir para qual domínio o link de convite aponta.** A brain-api monta
+- [x] ~~**Decidir para qual domínio o link de convite aponta.**~~ **Resolvido no código pela TASK-093:** o
+      `/convite` deste site foi apagado, então o convite só existe no `brain-frontend`. **Antes de
+      deployar este repo**, confirmar (fora do código) que o endereço base que a brain-api usa nos links
+      aponta para o `brain-frontend` — se apontar para este site, os convites já enviados passam a 404.
+      Texto original: A brain-api monta
       `{FRONTEND_BASE_URL}/convite?token=…` com uma única env var, e **os dois** frontends têm
       `/convite` (ambos role-agnósticos, ambos funcionam). Onde a var apontar é onde toda
       pessoa convidada — médico e secretária — cai: no Brain vai parar em `/doctor/dashboard`,

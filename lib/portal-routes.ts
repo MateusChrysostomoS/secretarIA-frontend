@@ -33,11 +33,6 @@ export const LOGIN_ROUTE = "/entrar";
 // login screen reads `?reset=success` to show its confirmation banner.
 export const LOGIN_RESET_SUCCESS_HREF = `${LOGIN_ROUTE}?reset=success`;
 
-// Where the "contratar" path starts. `resolvePlan` in app/(site)/cadastro/lib/plans.ts
-// falls back to `[planId]` when no `?catalog=` list is supplied, so the plan id
-// alone is a complete instruction for the wizard.
-export const SIGNUP_HREF = "/cadastro?plan=secretaria_basico";
-
 // Shown to a platform admin. Admin accounts are platform-level: they own no
 // tenant, so there is no clinic agenda or configuration for them to act on here.
 // Their portal is the Brain one, on its own domain.

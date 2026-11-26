@@ -182,11 +182,10 @@ describe("Referrer-Policy on the token routes (SEC-3)", () => {
   });
 });
 
-describe("the three screens reached with a token in the URL (SEC-3)", () => {
+describe("the screens reached with a token in the URL (SEC-3)", () => {
   const SCREENS = [
     "app/(auth)/esqueci_senha/token/page.tsx",
     "app/(auth)/esqueci_senha/atualizar_senha/page.tsx",
-    "app/(site)/convite/page.tsx",
   ];
 
   it.each(SCREENS)("%s takes the token back out of the address bar", (file) => {

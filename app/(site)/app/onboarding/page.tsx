@@ -4,8 +4,8 @@
 // GET /doctor/onboarding and renders a state timeline (aquecimento -> conectado
 // -> ativo), blocker-specific copy, the "Tentar ativar agora" Embedded Signup
 // button, the last-attempt status line, a success banner once conectado/ativo,
-// and (owner-only) the retry/config-reminder pause toggles. Sibling route to
-// /app/reativar — same dash-header/dash-main chrome; guarded via
+// and (owner-only) the retry/config-reminder pause toggles. Same
+// dash-header/dash-main chrome as the other signed-in screens; guarded via
 // usePortalGuard (clinic roles only: doctor, manager, secretary).
 
 import Link from "next/link";
