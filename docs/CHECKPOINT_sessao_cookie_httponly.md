@@ -219,7 +219,7 @@ frontend antigo).
 - **Remover a perna do corpo JSON** — `refresh_token` na resposta e nos bodies de
   `/auth/refresh` e `/auth/logout`. **Sessão futura separada**, só depois dos dois frontends
   confirmados estáveis em produção por um tempo.
-- **CSP `connect-src`:** a origem `https://secretaria-brain-api.opc9rk.easypanel.host` virou
+- **CSP `connect-src`:** a origem `https://api.brainai.com.br` virou
   permissão morta no `nginx.conf` deste repo. Fica de propósito enquanto a migração está em
   voo (é o caminho de rollback); remover junto com a perna do corpo.
 - **`brain-frontend` continua sem hardening de nginx** (headers, 404 real, robots.txt) — foi

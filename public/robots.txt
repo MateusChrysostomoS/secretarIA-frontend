@@ -1,4 +1,4 @@
-# secretarIA — https://secretaria-secretaria-frontend.opc9rk.easypanel.host
+# secretarIA — https://secretariabrainai.com.br
 #
 # "/" is the product's public landing page (since 2026-10-19) and is meant to be
 # indexed, together with the legal pages it links (/termos/, /privacidade/) and

@@ -355,7 +355,7 @@ de Environment do EasyPanel NÃO tem efeito nenhum** — isso já quebrou uma in
 2. **Source → Build** → Method: `Dockerfile`, Path: `Dockerfile`.
 3. **Build Args** (é aqui que os valores entram de verdade, não em Environment):
    - `NEXT_PUBLIC_MANAGE_API_BASE_URL` = origem pública da brain-api
-     (hoje `https://secretaria-brain-api.opc9rk.easypanel.host`)
+     (hoje `https://api.brainai.com.br`)
    - `NEXT_PUBLIC_SECRETARIA_HUB_BASE_URL` = origem **pública** do serviço secretarIA
      (EasyPanel → serviço secretarIA → Domains). Esquema + host, **sem barra final, sem path,
      sem porta**. Não use o `SECRETARIA_BASE_URL` da brain-api — aquele pode ser endereço de
@@ -364,7 +364,7 @@ de Environment do EasyPanel NÃO tem efeito nenhum** — isso já quebrou uma in
      sobrescrever.
    - **Site público (2026-10-19), sem default — precisam ser passadas:**
      `NEXT_PUBLIC_PLATFORM_LOGIN_URL` = URL **completa** da tela de login da plataforma
-     (console Brain-Message, hoje `https://precheckv2-brain-message-frontend.opc9rk.easypanel.host/login`);
+     (console Brain-Message, hoje `https://portal.brainai.com.br/login`);
      vazia, o "Entrar" do site abre `/entrar` deste app. `NEXT_PUBLIC_SITE_URL` = origem
      pública deste site (esquema + host); vazia, a landing sai sem canonical/og:url/og:image.
 4. **Domains** → adicione o domínio do produto, porta `80`.
