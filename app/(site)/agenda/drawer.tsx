@@ -16,6 +16,7 @@
 import { Icon, Btn, StatusBadge, Avatar, IconBtn } from "../_shared/ui";
 import { STATUS_META, fmtRange } from "../_shared/data";
 import { dayLabelFromKey } from "../_shared/calendar-dates";
+import { WHATSAPP_ENABLED } from "@/lib/whatsapp-flag";
 import type { Appt, ApptStatus } from "../_shared/data";
 
 // ---------------------------------------------------------------------------
@@ -34,8 +35,9 @@ type DrawerProps = {
 
 // Shared hint copy for the mutation controls that are still disabled
 // (Remarcar / Editar — they need more than an id from the read model).
-const APPOINTMENT_HINT =
-  "Disponível em breve — por enquanto, gerencie pelo WhatsApp ou Google Calendar.";
+const APPOINTMENT_HINT = WHATSAPP_ENABLED
+  ? "Disponível em breve — por enquanto, gerencie pelo WhatsApp ou Google Calendar."
+  : "Disponível em breve — por enquanto, gerencie pelo Google Calendar.";
 
 // Cancel is wired, but only for a slot that carries a local Appointment.id.
 // An event typed straight into Google Calendar has none, and inventing one
@@ -340,7 +342,7 @@ export function Drawer({ appt, onClose, onCancel }: DrawerProps) {
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: 13.5, fontWeight: 700 }}>{am.l}</div>
                 <div style={{ fontSize: 11.5, opacity: 0.85 }}>
-                  via secretarIA · WhatsApp
+                  {WHATSAPP_ENABLED ? "via secretarIA · WhatsApp" : "via secretarIA"}
                 </div>
               </div>
               {appt.anamnese === "recebida" && (

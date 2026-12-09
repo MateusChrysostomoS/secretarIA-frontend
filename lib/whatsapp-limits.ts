@@ -40,6 +40,8 @@
 // (see the modal's own header comment), so capping their name would be an
 // invented restriction.
 
+import { WHATSAPP_ENABLED } from "./whatsapp-flag";
+
 // Meta's interactive-list row-title cap. Mirrors MAX_LIST_ROW_TITLE_CHARS in
 // core/whatsapp_limits.py — keep the two in step.
 //
@@ -49,8 +51,14 @@
 export const MAX_LIST_ROW_TITLE_CHARS = 24;
 
 // Tooltip behind the "?" next to the field label (Field's `tip` prop).
+// TASK-117: the limits also apply to the Portal; only the channel name in the texts is gated.
+const LIST_SHOWN_ON = WHATSAPP_ENABLED ? "O WhatsApp" : "O chat da clínica";
+const CUT_BY_CHANNEL = WHATSAPP_ENABLED
+  ? "o WhatsApp corta nomes maiores"
+  : "nomes maiores são cortados";
+
 export const PROFESSIONAL_NAME_TIP =
-  `O WhatsApp mostra no máximo ${MAX_LIST_ROW_TITLE_CHARS} caracteres no nome de cada ` +
+  `${LIST_SHOWN_ON} mostra no máximo ${MAX_LIST_ROW_TITLE_CHARS} caracteres no nome de cada ` +
   "profissional quando o paciente escolhe com quem quer agendar. Nomes maiores " +
   "aparecem cortados para o paciente.";
 
@@ -58,7 +66,7 @@ export const PROFESSIONAL_NAME_TIP =
 // from the clinic's point of view they are the same problem — the name does not
 // fit — and two different sentences would just add noise.
 export const PROFESSIONAL_NAME_LIMIT_MESSAGE =
-  `Máximo de ${MAX_LIST_ROW_TITLE_CHARS} caracteres — o WhatsApp corta nomes maiores ` +
+  `Máximo de ${MAX_LIST_ROW_TITLE_CHARS} caracteres — ${CUT_BY_CHANNEL} ` +
   "na lista de profissionais.";
 
 /**
@@ -94,13 +102,13 @@ export function isProfessionalNameAtLimit(name: string): boolean {
 // ---------------------------------------------------------------------------
 
 export const SERVICE_NAME_TIP =
-  `O WhatsApp mostra no máximo ${MAX_LIST_ROW_TITLE_CHARS} caracteres no nome de cada ` +
+  `${LIST_SHOWN_ON} mostra no máximo ${MAX_LIST_ROW_TITLE_CHARS} caracteres no nome de cada ` +
   "serviço quando o paciente escolhe o que quer agendar. Nomes maiores aparecem " +
   "cortados. Na lista de consultas já marcadas sobra ainda menos, porque a data " +
   "divide o mesmo espaço — nomes curtos leem melhor nas duas.";
 
 export const SERVICE_NAME_LIMIT_MESSAGE =
-  `Máximo de ${MAX_LIST_ROW_TITLE_CHARS} caracteres — o WhatsApp corta nomes maiores ` +
+  `Máximo de ${MAX_LIST_ROW_TITLE_CHARS} caracteres — ${CUT_BY_CHANNEL} ` +
   "na lista de serviços.";
 
 /**
@@ -126,7 +134,7 @@ export function isServiceNameAtLimit(name: string): boolean {
 export const INSURANCES_TIP =
   "Liste os convênios separados por vírgula. O bot informa o paciente e evita " +
   "agendamentos indevidos. Deixe em branco se for só particular. " +
-  `Cada convênio vira uma opção na lista do WhatsApp, então precisa caber em ` +
+  `Cada convênio vira uma opção na lista ${WHATSAPP_ENABLED ? "do WhatsApp" : "que o paciente vê"}, então precisa caber em ` +
   `${MAX_LIST_ROW_TITLE_CHARS} caracteres — nomes maiores aparecem cortados.`;
 
 /**
@@ -150,7 +158,9 @@ export function insurancesError(plans: string[]): string | null {
   return (
     `${subject} ${MAX_LIST_ROW_TITLE_CHARS} caracteres` +
     (tooLong.length === 1 ? "" : `: ${quoted}`) +
-    " — o WhatsApp corta na lista que o paciente vê."
+    (WHATSAPP_ENABLED
+      ? " — o WhatsApp corta na lista que o paciente vê."
+      : " — o nome aparece cortado na lista que o paciente vê.")
   );
 }
 

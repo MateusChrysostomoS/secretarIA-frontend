@@ -42,6 +42,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 
 import { ensureSession, getSession, login } from "@/lib/manage-api";
+import { WHATSAPP_ENABLED } from "@/lib/whatsapp-flag";
 import { resolveEntryRedirect, resolvePostLogin } from "@/lib/portal-routes";
 
 import { AuthShell } from "../_shared/AuthShell";
@@ -164,7 +165,9 @@ function EntryInner() {
           A <em>secretarIA</em> da sua clínica.
         </>
       }
-      subtitle="Entre para ver a agenda e configurar o atendimento no WhatsApp."
+      subtitle={`Entre para ver a agenda e configurar o atendimento ${
+        WHATSAPP_ENABLED ? "no WhatsApp" : "da clínica"
+      }.`}
       error={error}
       success={success}
       belowCard={

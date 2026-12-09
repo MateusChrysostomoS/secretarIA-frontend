@@ -15,6 +15,7 @@
 
 import { Field, TextInput } from "../../_shared/ui";
 import type { ClinicCtx } from "../lib/types";
+import { WHATSAPP_ENABLED } from "@/lib/whatsapp-flag";
 
 type AddressFieldsProps = {
   v: ClinicCtx;
@@ -38,7 +39,8 @@ export function AddressFields({ v, set, readOnly }: AddressFieldsProps) {
       </span>
       <p style={{ fontSize: 12, color: "var(--ink-faint)", lineHeight: 1.5, margin: "-4px 0 0" }}>
         Fica guardado no cadastro da clínica. A secretarIA ainda não usa este endereço nas
-        respostas do WhatsApp — se você atende em mais de um local, cadastre as unidades.
+        respostas {WHATSAPP_ENABLED ? "do WhatsApp" : "aos pacientes"} — se você atende em mais de
+        um local, cadastre as unidades.
       </p>
 
       {/* row 1: street + number | complement */}

@@ -23,6 +23,7 @@ import {
   type DoctorOnboarding,
   type OnboardingBlockerReason,
 } from "@/lib/manage-api";
+import { WHATSAPP_ENABLED } from "@/lib/whatsapp-flag";
 import { attemptFailureSuffix } from "./lib/attempt-error";
 import { StateTimeline } from "./_components/StateTimeline";
 import { ActivateButton } from "./_components/ActivateButton";
@@ -58,7 +59,32 @@ const ATTEMPT_RESULT_LABEL: Record<string, string> = {
   fail: "Falhou",
 };
 
+// TASK-117: while WhatsApp is off the route stays but offers nothing: no status
+// read, no activation button and therefore no Meta SDK.
 export default function OnboardingPage() {
+  return WHATSAPP_ENABLED ? <ActivationScreen /> : <ComingSoonScreen />;
+}
+
+// No session guard: the screen holds no data, and the link below leads to a guarded one.
+function ComingSoonScreen() {
+  return (
+    <main className="dash-main">
+      <section className="panel">
+        <h1 className="panel-title" style={{ fontSize: 30 }}>
+          WhatsApp em breve
+        </h1>
+        <p className="muted" style={{ marginBottom: 18, maxWidth: "60ch" }}>
+          Hoje o atendimento dos pacientes acontece no chat da clínica, pelo link.
+        </p>
+        <Link href="/agenda" className="btn btn--primary btn--sm">
+          Voltar ao painel
+        </Link>
+      </section>
+    </main>
+  );
+}
+
+function ActivationScreen() {
   // legacy values accepted during the role-taxonomy transition
   const { session, ready, accessDenied } = usePortalGuard(["doctor", "manager", "secretary", "tenant_owner", "tenant_staff"]);
 

@@ -38,6 +38,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 
 import { getDoctorMe, type DoctorMe } from "@/lib/manage-api";
+import { WHATSAPP_ENABLED } from "@/lib/whatsapp-flag";
 import { LOGIN_ROUTE, PORTAL_ROLES, canManageClinic } from "@/lib/portal-routes";
 import { signOut } from "@/lib/sign-out";
 
@@ -247,7 +248,9 @@ export default function InicioPage() {
                 Configurações <SecretariaWordmark />
               </>
             }
-            description="Ajuste como o atendimento no WhatsApp responde seus pacientes."
+            description={`Ajuste como o atendimento no ${
+              WHATSAPP_ENABLED ? "WhatsApp" : "chat da clínica"
+            } responde seus pacientes.`}
           />
           {/* NOT owner-gated, and that is deliberate. brain-api gates both invite
               routes with require_doctor, not require_owner — they were owner-only

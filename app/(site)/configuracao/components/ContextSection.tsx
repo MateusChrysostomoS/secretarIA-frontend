@@ -34,6 +34,7 @@ import { InsuranceSection } from "./InsuranceSection";
 import type { ClinicCtx } from "../lib/types";
 import type { InsuranceModeState } from "../lib/insurance";
 import type { Session } from "@/lib/manage-api";
+import { WHATSAPP_ENABLED } from "@/lib/whatsapp-flag";
 
 type ContextSectionProps = {
   v: ClinicCtx;
@@ -58,7 +59,9 @@ export function ContextSection({ v, set, readOnly, session, insuranceMode }: Con
       num="01"
       icon="note"
       title="Contexto da clínica"
-      desc="É a base de tudo. A secretarIA usa essas informações para responder pacientes no WhatsApp com o tom e os dados certos."
+      desc={`É a base de tudo. A secretarIA usa essas informações para responder pacientes no ${
+        WHATSAPP_ENABLED ? "WhatsApp" : "chat da clínica"
+      } com o tom e os dados certos.`}
     >
       <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
         {/* Read-only: owned by the clinic's registration, not by this form. */}
@@ -102,10 +105,12 @@ export function ContextSection({ v, set, readOnly, session, insuranceMode }: Con
         {/* Replaces the old free-text "WhatsApp de atendimento" input, which
             wrote to nothing. No number is rendered — the activation banner at
             the top of the page owns that status. */}
-        <p style={{ fontSize: 12.5, color: "var(--ink-faint)", lineHeight: 1.5, margin: 0 }}>
-          O número de WhatsApp que atende seus pacientes é definido na ativação do WhatsApp,
-          não aqui. O estado da conexão aparece no aviso no topo desta página.
-        </p>
+        {WHATSAPP_ENABLED && (
+          <p style={{ fontSize: 12.5, color: "var(--ink-faint)", lineHeight: 1.5, margin: 0 }}>
+            O número de WhatsApp que atende seus pacientes é definido na ativação do WhatsApp,
+            não aqui. O estado da conexão aparece no aviso no topo desta página.
+          </p>
+        )}
       </div>
     </Section>
   );

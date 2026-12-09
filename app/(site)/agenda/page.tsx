@@ -72,6 +72,8 @@ import {
   mapHubEventsToAppts,
   formatBlockSummary,
 } from "./lib/hub-mapping";
+import { portalNoticeMessage } from "./lib/cancel-notice";
+import { WHATSAPP_ENABLED } from "@/lib/whatsapp-flag";
 
 // ---------------------------------------------------------------------------
 // Local types
@@ -531,10 +533,13 @@ export default function AgendaPage() {
       return;
     }
     let preview: CancelPreviewWire | null = null;
-    try {
-      preview = await getCancelPreview(session, appt.appointmentId);
-    } catch (e) {
-      console.error("secretaria hub: failed to read cancel preview", e);
+    // The preview only prices a WhatsApp notice, so it is not read while WhatsApp is off.
+    if (WHATSAPP_ENABLED) {
+      try {
+        preview = await getCancelPreview(session, appt.appointmentId);
+      } catch (e) {
+        console.error("secretaria hub: failed to read cancel preview", e);
+      }
     }
     setModal({ type: "cancel", appt, preview });
   };
@@ -550,7 +555,7 @@ export default function AgendaPage() {
       return;
     }
     try {
-      await cancelAppointment(session, appt.appointmentId, {
+      const cancelled = await cancelAppointment(session, appt.appointmentId, {
         confirm: true,
         justification: justification || null,
         notify_outside_window: notifyOutsideWindow,
@@ -558,6 +563,12 @@ export default function AgendaPage() {
       setModal(null);
       setSelected(null);
       await reloadRange();
+      // With WhatsApp off, only the Portal chat can deliver: trust what the hub reports.
+      if (!WHATSAPP_ENABLED) {
+        const notice = portalNoticeMessage(cancelled.patient_notice);
+        flash(notice.msg, notice.icon);
+        return;
+      }
       // Only claim the patient was told when a notice could actually go out:
       // outside the 24h window with the paid send declined, nothing is sent,
       // and saying otherwise would be a lie the doctor acts on.

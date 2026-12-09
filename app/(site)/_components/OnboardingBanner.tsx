@@ -10,6 +10,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getDoctorOnboarding, type DoctorOnboarding, type Session } from "@/lib/manage-api";
+import { WHATSAPP_ENABLED } from "@/lib/whatsapp-flag";
 
 const STATE_LABEL: Record<string, string> = {
   pending: "Cadastro em andamento",
@@ -19,7 +20,12 @@ const STATE_LABEL: Record<string, string> = {
   conectado: "Conectado — sincronizando histórico",
 };
 
+// TASK-117: while WhatsApp is off nothing is fetched and no banner links to the activation.
 export function OnboardingBanner({ session }: { session: Session | null }) {
+  return WHATSAPP_ENABLED ? <ActivationBanner session={session} /> : null;
+}
+
+function ActivationBanner({ session }: { session: Session | null }) {
   const [data, setData] = useState<DoctorOnboarding | null>(null);
 
   useEffect(() => {

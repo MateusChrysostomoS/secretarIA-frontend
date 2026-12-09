@@ -26,6 +26,7 @@ import type { Appt } from "../_shared/data";
 import { dayIndexFromKey, dayLabelFromKey } from "../_shared/calendar-dates";
 import type { WeekDay } from "../_shared/calendar-dates";
 import type { CancelPreviewWire } from "@/lib/secretaria-hub";
+import { WHATSAPP_ENABLED } from "@/lib/whatsapp-flag";
 
 // ---------------------------------------------------------------------------
 // Day selection
@@ -512,7 +513,8 @@ export function NewApptModal({
   const [dur, setDur]         = useState(50);
   const [type, setType]       = useState(APPT_TYPES[2]);
   const [notes, setNotes]     = useState("");
-  const [send, setSend]       = useState(true);
+  // TASK-117: with WhatsApp off the switch is not shown and nothing is sent.
+  const [send, setSend]       = useState(WHATSAPP_ENABLED);
 
   const valid =
     patient.trim().length > 1 && phone.replace(/\D/g, "").length >= 10;
@@ -581,7 +583,7 @@ export function NewApptModal({
               autoFocus
             />
           </Field>
-          <Field label="Telefone (WhatsApp)">
+          <Field label={WHATSAPP_ENABLED ? "Telefone (WhatsApp)" : "Telefone"}>
             <TextInput
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
@@ -644,7 +646,7 @@ export function NewApptModal({
         </Field>
 
         {/* WhatsApp confirmation toggle */}
-        <div
+        {WHATSAPP_ENABLED && <div
           style={{
             display: "flex",
             alignItems: "center",
@@ -664,7 +666,7 @@ export function NewApptModal({
               Você revisa a mensagem antes de disparar
             </div>
           </div>
-        </div>
+        </div>}
 
         {/* message preview — shown only when send is on */}
         {send && (
@@ -838,11 +840,11 @@ export function RescheduleModal({
         <>
           <Btn variant="ghost" onClick={onClose}>Voltar</Btn>
           <Btn
-            variant="wa"
-            icon="send"
-            onClick={() => onConfirm(appt, { date, start }, text)}
+            variant={WHATSAPP_ENABLED ? "wa" : "primary"}
+            icon={WHATSAPP_ENABLED ? "send" : "check"}
+            onClick={() => onConfirm(appt, { date, start }, WHATSAPP_ENABLED ? text : "")}
           >
-            Remarcar e avisar
+            {WHATSAPP_ENABLED ? "Remarcar e avisar" : "Remarcar"}
           </Btn>
         </>
       }
@@ -890,12 +892,14 @@ export function RescheduleModal({
           </Field>
         </div>
 
-        <MessagePreview
-          patient={appt.patient ?? ""}
-          phone={appt.phone ?? ""}
-          value={text}
-          onChange={setText}
-        />
+        {WHATSAPP_ENABLED && (
+          <MessagePreview
+            patient={appt.patient ?? ""}
+            phone={appt.phone ?? ""}
+            value={text}
+            onChange={setText}
+          />
+        )}
       </div>
     </Modal>
   );
@@ -953,7 +957,8 @@ export function CancelModal({
   const [payToNotify, setPayToNotify] = useState(false);
   const [costOpen, setCostOpen] = useState(false);
 
-  const outsideWindow = preview !== null && !preview.inside_window;
+  // Meta's 24h window, the paid send and the wa.me link are WhatsApp-only.
+  const outsideWindow = WHATSAPP_ENABLED && preview !== null && !preview.inside_window;
   const cost = preview?.template_cost_brl?.trim() ?? "";
   const costLabel = cost
     ? `custa ${preview?.cost_is_estimate ? "~" : ""}${cost}`
@@ -970,11 +975,15 @@ export function CancelModal({
         <>
           <Btn variant="ghost" onClick={onClose}>Voltar</Btn>
           <Btn
-            variant="wa"
-            icon="send"
-            onClick={() => onConfirm(appt, justification.trim(), payToNotify)}
+            variant={WHATSAPP_ENABLED ? "wa" : "primary"}
+            icon={WHATSAPP_ENABLED ? "send" : "check"}
+            onClick={() => onConfirm(appt, justification.trim(), WHATSAPP_ENABLED && payToNotify)}
           >
-            {outsideWindow && !payToNotify ? "Cancelar sem avisar" : "Cancelar e avisar"}
+            {!WHATSAPP_ENABLED
+              ? "Cancelar consulta"
+              : outsideWindow && !payToNotify
+                ? "Cancelar sem avisar"
+                : "Cancelar e avisar"}
           </Btn>
         </>
       }
@@ -1038,7 +1047,7 @@ export function CancelModal({
             builds server-side, so the doctor is never surprised by the
             wording. Their own name is the one slot filled in by the backend
             (it comes off the appointment's professional), hence the marker. */}
-        <Field label="O paciente vai receber">
+        <Field label={WHATSAPP_ENABLED ? "O paciente vai receber" : "Mensagem no chat da clínica"}>
           <div
             style={{
               padding: "12px 14px",
@@ -1061,8 +1070,9 @@ Justificativa do médico: "${justification.trim()}"`
               : ""}
           </div>
           <p style={{ fontSize: 11.5, color: "var(--ink-faint)", marginTop: 6, lineHeight: 1.5 }}>
-            O paciente é avisado com ou sem justificativa, e recebe botões para
-            remarcar com você ou com outro profissional.
+            {WHATSAPP_ENABLED
+              ? "O paciente é avisado com ou sem justificativa, e recebe botões para remarcar com você ou com outro profissional."
+              : "Quem conversa pelo chat da clínica recebe o aviso por lá, com ou sem justificativa. Os demais pacientes não são avisados automaticamente: avise por telefone."}
           </p>
         </Field>
 
@@ -1149,7 +1159,7 @@ Justificativa do médico: "${justification.trim()}"`
           </Field>
         )}
 
-        {preview === null && (
+        {WHATSAPP_ENABLED && preview === null && (
           <p style={{ fontSize: 11.5, color: "var(--ink-faint)", lineHeight: 1.5 }}>
             Não foi possível verificar se o aviso ao paciente tem custo. A
             consulta será cancelada e o aviso só sai se for gratuito.

@@ -606,8 +606,8 @@ export function cancelAppointment(
   session: Session,
   appointmentId: string,
   payload: AppointmentCancelPayload,
-): Promise<AppointmentWire> {
-  return hubFetch<AppointmentWire>(
+): Promise<AppointmentWire & { patient_notice?: string }> {
+  return hubFetch<AppointmentWire & { patient_notice?: string }>(
     session,
     `/tenants/me/calendar/appointments/${appointmentId}/cancel`,
     { method: "POST", body: JSON.stringify(payload) },

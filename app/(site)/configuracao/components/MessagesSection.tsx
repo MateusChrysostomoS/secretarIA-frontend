@@ -32,6 +32,7 @@ import { Icon, Field, TextArea } from "../../_shared/ui";
 import { Section } from "./Section";
 import { CSelect } from "./CSelect";
 import type { Messages } from "../lib/types";
+import { WHATSAPP_ENABLED } from "@/lib/whatsapp-flag";
 import { GREETING_PREVIEW_PLACEHOLDER } from "../../../../lib/secretaria-hub";
 
 // Server-side cap on returning_greeting_message (secretarIA schemas/config.py)
@@ -88,7 +89,7 @@ function GreetingButtonsPreview() {
               fontSize: 13, fontWeight: 700,
             }}
           >
-            <Icon name="whatsapp" size={13} />
+            <Icon name={WHATSAPP_ENABLED ? "whatsapp" : "send"} size={13} />
             {label}
           </span>
         ))}
@@ -137,7 +138,9 @@ function GreetingComposer({ v, set, readOnly }: MessagesSectionProps) {
         tip="Só o que a sua clínica oferece — especialidades, convênios, diferenciais. Não escreva uma saudação: o texto padrão abaixo já cumprimenta o paciente e se apresenta."
         hint={
           max > 0
-            ? `${used}/${max} caracteres. O limite é curto porque a mensagem inteira precisa caber no máximo do WhatsApp.`
+            ? `${used}/${max} caracteres. O limite é curto porque a mensagem inteira precisa caber no ${
+                WHATSAPP_ENABLED ? "máximo do WhatsApp" : "tamanho máximo de uma mensagem"
+              }.`
             : "Carregando o limite…"
         }
       >
@@ -246,7 +249,9 @@ export function MessagesSection({ v, set, readOnly }: MessagesSectionProps) {
       num="02"
       icon="send"
       title="Mensagens"
-      desc="Como a secretarIA cumprimenta e se comporta no WhatsApp — a primeira impressão que o paciente tem da clínica."
+      desc={`Como a secretarIA cumprimenta e se comporta no ${
+        WHATSAPP_ENABLED ? "WhatsApp" : "chat da clínica"
+      } — a primeira impressão que o paciente tem da clínica.`}
     >
       <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
         <GreetingComposer v={v} set={set} readOnly={readOnly} />

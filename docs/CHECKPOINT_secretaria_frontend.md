@@ -393,3 +393,5 @@ Gotchas desta máquina, herdados do brain-frontend:
 > mostrar o lockup "Brain │ secretarIA", e a Seção 07 ganhou o horário da clínica + o botão
 > "Preencher horários padrão da clínica" no lugar do seletor "Herdar da clínica / Configuração
 > própria". Detalhes, armadilhas e pendências em `CHECKPOINT_marca_e_ux_configuracao.md`.
+
+> **2026-12-09, TASK-117:** WhatsApp escondido atrás de `WHATSAPP_ENABLED` (nada apagado): `CHECKPOINT_TASK117_ESCONDER_WHATSAPP.md`.

@@ -35,6 +35,7 @@ import { Icon, Btn } from "../_shared/ui";
 import { HubNotice } from "../_shared/HubNotice";
 import { ConfigGapBanner } from "../_components/ConfigGapBanner";
 import { OnboardingBanner } from "../_components/OnboardingBanner";
+import { WHATSAPP_ENABLED } from "@/lib/whatsapp-flag";
 import { PortalHeader } from "../_components/PortalHeader";
 import { SecretariaWordmark } from "../_components/SecretariaWordmark";
 import { canManageClinic } from "@/lib/portal-routes";
@@ -1247,8 +1248,8 @@ export default function ConfiguracaoPage() {
                   fontSize: 15, color: "var(--ink-soft)",
                   marginTop: 7, maxWidth: 620, lineHeight: 1.5,
                 }}>
-                  Tudo que o chatbot do WhatsApp precisa saber para atender seus pacientes como uma
-                  secretária de verdade. Passe o mouse nos{" "}
+                  Tudo que {WHATSAPP_ENABLED ? "o chatbot do WhatsApp" : "o chat da clínica"} precisa
+                  saber para atender seus pacientes como uma secretária de verdade. Passe o mouse nos{" "}
                   <b style={{ color: "var(--ink)" }}>?</b>{" "}
                   para entender cada campo.
                 </p>

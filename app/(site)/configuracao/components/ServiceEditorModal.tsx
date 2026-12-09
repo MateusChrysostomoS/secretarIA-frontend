@@ -25,6 +25,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { Btn, Field, Icon, TextArea, TextInput } from "../../_shared/ui";
 import { nearDuplicateNames } from "../lib/service-name";
 import type { CatalogService } from "../lib/types";
+import { WHATSAPP_ENABLED } from "@/lib/whatsapp-flag";
 import {
   MAX_LIST_ROW_TITLE_CHARS,
   SERVICE_NAME_LIMIT_MESSAGE,
@@ -288,7 +289,8 @@ function ConfirmReach({
         ) : (
           <>
             O serviço passa a se chamar <b>{name}</b> na agenda{" "}
-            <b>{one ? "dele também" : "deles também"}</b> e no WhatsApp do paciente.
+            <b>{one ? "dele também" : "deles também"}</b>{" "}
+            {WHATSAPP_ENABLED ? "e no WhatsApp do paciente" : "e para o paciente no chat da clínica"}.
           </>
         )}{" "}
         Confira se isso também vale para {one ? "ele" : "eles"}.
