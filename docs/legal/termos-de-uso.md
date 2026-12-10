@@ -9,7 +9,7 @@
 
 # Termos de Uso da secretarIA
 
-Última atualização: 19 de outubro de 2026
+Última atualização: 10 de dezembro de 2026
 
 Estes Termos de Uso regulam o uso da **secretarIA**, a secretária virtual que atende pacientes e organiza agendamentos em nome de clínicas e profissionais de saúde. Eles se dirigem a dois públicos: **pacientes**, que conversam com a secretarIA para marcar, remarcar ou cancelar um atendimento (Parte II), e **clínicas**, que contratam a secretarIA para atender seus pacientes (Parte III). As Partes I e IV valem para todos.
 
@@ -40,7 +40,7 @@ Leia também a [Política de Privacidade](/privacidade/), que explica quais dado
 
 **2.2.** O Assistente usa um fluxo guiado por botões e listas e, para entender mensagens escritas livremente, um modelo de linguagem fornecido por terceiro. A forma como os dados são protegidos nesse uso está descrita na [Política de Privacidade](/privacidade/).
 
-**2.3.** Hoje a secretarIA atende pelo Portal do Paciente. O atendimento pelo WhatsApp é um canal previsto para o futuro; quando estiver disponível para uma Clínica, estes Termos também se aplicarão a ele, junto com os termos do próprio WhatsApp.
+**2.3.** Hoje a secretarIA atende pelo Portal do Paciente. WhatsApp em breve.
 
 **2.4.** A secretarIA **não é** serviço de saúde, telemedicina ou teleconsulta (Resolução CFM nº 2.314/2022), não pratica ato privativo de profissional de saúde, não é canal de emergência e não substitui o prontuário do paciente. Quem presta o atendimento de saúde é a Clínica e seus profissionais.
 

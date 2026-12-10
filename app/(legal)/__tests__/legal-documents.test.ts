@@ -43,8 +43,8 @@ function ids(doc: LegalDocument): Set<string> {
 }
 
 const UPDATED_AT: Record<(typeof KEYS)[number], string> = {
-  termos: "19 de outubro de 2026",
-  privacidade: "21 de outubro de 2026",
+  termos: "10 de dezembro de 2026",
+  privacidade: "10 de dezembro de 2026",
 };
 
 describe.each(KEYS)("legal document %s", (key) => {
@@ -60,7 +60,7 @@ describe.each(KEYS)("legal document %s", (key) => {
   });
 
   it("states its last update date", () => {
-    // Privacidade moved to 21/10: Anthropic (Claude) became the AI provider.
+    // 10/12 (TASK-117): WhatsApp is no longer described as working; previous text in docs/legal/arquivo.
     expect(doc.updatedAt).toBe(UPDATED_AT[key]);
   });
 

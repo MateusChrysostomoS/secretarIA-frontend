@@ -50,3 +50,9 @@ pela agenda (`POST /tenants/me/calendar/appointments`) não envia mensagem nenhu
   só existem na tela de ativação e somem junto com ela.
 - Já na base, ao religar: "Enviar confirmação no WhatsApp" na Nova consulta não envia nada
   (`createAppt` ignora a mensagem).
+
+## Textos legais (2026-12-10)
+
+Privacidade e termos deixaram de descrever o WhatsApp como serviço em uso. Texto anterior, na íntegra, em
+`docs/legal/arquivo/*.com-whatsapp.md` (não é publicado). Estes textos NÃO seguem o interruptor: ao religar,
+revisar e restaurar os trechos à mão. Ver `tasks/TASK-117/WHATSAPP_RELIGAR.md`.

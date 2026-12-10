@@ -9,7 +9,7 @@
 
 # Política de Privacidade da secretarIA
 
-Última atualização: 21 de outubro de 2026
+Última atualização: 10 de dezembro de 2026
 
 Esta Política explica como são tratados os dados pessoais na **secretarIA**, a secretária virtual que atende pacientes e organiza agendamentos em nome de clínicas e profissionais de saúde. Ela foi escrita para pacientes, para as clínicas e suas equipes e para quem visita o site da secretarIA, e segue a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018, "LGPD") e o Marco Civil da Internet (Lei nº 12.965/2014).
 
@@ -128,7 +128,6 @@ Parte desses dados também pode ser inserida pela equipe da clínica, por exempl
 | A clínica (equipe autorizada) | A conversa, os dados do agendamento, os arquivos, o nome e o e-mail | Atender você | Brasil |
 | O profissional de saúde da consulta | Nome, serviço, data, horário e convênio, por e-mail | Avisar sobre a consulta marcada | Brasil |
 | Anthropic | A conversa pseudonimizada e os dados da clínica (seção 5) | Interpretar mensagens e redigir respostas | Estados Unidos |
-| OpenAI e, em caso de falha, Groq | O áudio das mensagens de voz enviadas pelo WhatsApp (seção 14.2) | Transcrever o áudio em texto | Estados Unidos |
 | Google (Google Agenda da clínica ou do profissional) | Nome do paciente no título do evento; serviço, convênio, nome de quem será atendido e canal na descrição; o e-mail do paciente como convidado | Registrar a consulta na agenda da clínica e enviar o convite com lembretes | Estados Unidos e outros países |
 | Cloudflare (armazenamento R2) | Os arquivos enviados pelo Portal | Guardar os arquivos | Localização definida automaticamente pelo fornecedor, podendo ser fora do Brasil |
 | Hostinger | Os bancos de dados e os sistemas da plataforma, nos servidores contratados | Hospedagem | Brasil (São Paulo) |
@@ -144,7 +143,7 @@ Parte desses dados também pode ser inserida pela equipe da clínica, por exempl
 
 ## 7. Transferência internacional de dados
 
-**7.1.** Parte dos fornecedores da seção 6 trata dados fora do Brasil: a **Anthropic** (Estados Unidos), a **OpenAI** e a **Groq** (Estados Unidos, só para transcrever mensagens de voz), o **Google** (Estados Unidos e outros países), a **Cloudflare** (localização definida pelo fornecedor) e a **Stripe** (Estados Unidos, apenas dados das clínicas). O mesmo vale, se for o caso, para o provedor de envio de e-mails indicado na seção 6.
+**7.1.** Parte dos fornecedores da seção 6 trata dados fora do Brasil: a **Anthropic** (Estados Unidos), o **Google** (Estados Unidos e outros países), a **Cloudflare** (localização definida pelo fornecedor) e a **Stripe** (Estados Unidos, apenas dados das clínicas). O mesmo vale, se for o caso, para o provedor de envio de e-mails indicado na seção 6.
 
 **7.2.** Essas transferências se apoiam no art. 33 da LGPD, em especial na necessidade da transferência para executar o serviço pedido pelo titular (art. 33, IX) e nas garantias contratuais de proteção de dados oferecidas pelos fornecedores (art. 33, II), observada a Resolução CD/ANPD nº 19/2024. Para reduzir o que sai do país, a conversa é pseudonimizada antes de ir ao provedor de IA (seção 5) e os arquivos não são enviados a ele.
 
@@ -236,13 +235,9 @@ Parte desses dados também pode ser inserida pela equipe da clínica, por exempl
 
 **13.2.** Os cookies de sessão são essenciais: sem eles não é possível entrar no Portal ou no Console. Você pode apagá-los pelo seu navegador, mas precisará entrar de novo.
 
-**13.3.** Na tela em que a clínica conecta o WhatsApp, o componente da Meta só é carregado quando alguém da equipe clica para iniciar a conexão; a partir daí, a Meta pode usar cookies próprios, conforme a política dela.
+## 14. WhatsApp em breve
 
-## 14. Canal WhatsApp (quando disponível)
-
-**14.1.** Quando a clínica ativar o atendimento pelo WhatsApp, além dos dados da seção 3 serão tratados o seu número de telefone e o nome do seu perfil no WhatsApp, e as mensagens passarão pela plataforma da Meta (WhatsApp Business), sujeita também aos termos e à política do WhatsApp. Lembretes poderão ser enviados por mensagens do WhatsApp.
-
-**14.2.** Mensagens de voz enviadas pelo WhatsApp são transcritas por provedor de inteligência artificial (OpenAI, Estados Unidos, e, em caso de falha, Groq, Estados Unidos). Diferentemente do texto, **o áudio não pode ser pseudonimizado antes da transcrição**. Esta Política será atualizada antes da ativação do canal, se necessário.
+**14.1.** Hoje a secretarIA não atende pelo WhatsApp nem trata dados por esse canal. Antes de ativá-lo, esta Política será atualizada para explicar quais dados serão tratados e por quais fornecedores.
 
 ## 15. Alterações desta Política
 
