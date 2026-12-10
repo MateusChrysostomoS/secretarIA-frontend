@@ -141,6 +141,19 @@ Parte desses dados também pode ser inserida pela equipe da clínica, por exempl
 
 **6.3.** Em caso de reorganização societária, como fusão ou aquisição, os dados podem ser transferidos à empresa sucessora, que ficará obrigada a esta Política.
 
+**6.4. Dados recebidos das APIs do Google (Google Agenda).** A conexão com o Google Agenda é opcional e só acontece depois que uma pessoa autorizada da clínica ou o profissional a autoriza na tela de consentimento do Google. A secretarIA pede apenas dois acessos, ambos limitados à agenda:
+
+| Permissão (escopo) | O que alcança | Para quê |
+|---|---|---|
+| `https://www.googleapis.com/auth/calendar.events` | Eventos das agendas da conta conectada | Consultar horários livres e ocupados e criar, alterar e cancelar os eventos das consultas marcadas pela secretarIA ou pela equipe. É o menor acesso que permite ler a disponibilidade e gravar na agenda que a clínica já usa |
+| `https://www.googleapis.com/auth/calendar.app.created` | Somente as agendas secundárias criadas pela própria secretarIA e os eventos dentro delas | Criar uma agenda separada para as consultas, quando a clínica prefere não misturá-las com a agenda pessoal de um profissional |
+
+Não pedimos acesso a contatos, e-mails, arquivos nem a outros dados da conta Google. Guardamos apenas o token de atualização fornecido pelo Google, criptografado; os tokens de acesso de curta duração não são armazenados. Não mantemos cópia da agenda: para os eventos que a própria secretarIA cria, registramos o identificador, o link, o tipo de consulta, o horário e o telefone do paciente, para confirmar, remarcar, cancelar e lembrar.
+
+O uso e a transferência, para qualquer outro aplicativo, das informações recebidas das APIs do Google pela secretarIA seguirão a [Política de Dados do Usuário dos Serviços de API do Google](https://developers.google.com/terms/api-services-user-data-policy), incluindo os requisitos de Uso Limitado. Em especial, os dados do Google Agenda são usados somente para oferecer as funções de agendamento visíveis ao usuário; não são usados para publicidade, para criar perfis ou bancos de dados para outros fins, nem para desenvolver, melhorar ou treinar modelos de inteligência artificial ou de aprendizado de máquina generalistas; e não são vendidos nem transferidos a terceiros, salvo para prestar o serviço, cumprir a lei, proteger a segurança ou em caso de fusão ou aquisição. Pessoas da nossa equipe só leem esses dados com o consentimento do usuário, para investigar abuso ou incidente de segurança, para cumprir a lei ou de forma agregada e anonimizada. A clínica pode desconectar a integração a qualquer momento no Portal ou em [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
+
+*SecretarIA's use and transfer to any other app of information received from Google APIs will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.*
+
 ## 7. Transferência internacional de dados
 
 **7.1.** Parte dos fornecedores da seção 6 trata dados fora do Brasil: a **Anthropic** (Estados Unidos), o **Google** (Estados Unidos e outros países), a **Cloudflare** (localização definida pelo fornecedor) e a **Stripe** (Estados Unidos, apenas dados das clínicas). O mesmo vale, se for o caso, para o provedor de envio de e-mails indicado na seção 6.
@@ -155,6 +168,7 @@ Parte desses dados também pode ser inserida pela equipe da clínica, por exempl
 |---|---|
 | Conversas, agendamentos, arquivos e registros de aceite | Enquanto a clínica usar a secretarIA ou até que ela determine a eliminação. Encerrado o contrato com a clínica, são eliminados ou devolvidos à clínica, conforme a escolha dela; registros de agenda podem ser mantidos de forma anonimizada |
 | Visita aberta no Portal sem nenhuma interação (sem mensagem, sem e-mail e sem agendamento) | Eliminada automaticamente cerca de 24 horas depois |
+| Autorização de acesso ao Google Agenda (token de atualização) | Enquanto a integração estiver conectada. Ao desconectar no Portal, o token é excluído imediatamente; os eventos já criados continuam na agenda da clínica, que é dela |
 | Horário reservado à espera do código | Até 10 minutos; depois disso a reserva é liberada |
 | Código de acesso enviado por e-mail | Válido por 10 minutos e de uso único |
 | Sessão do Portal no navegador | Até 90 dias desde o último uso, ou até você sair da conta |
@@ -247,7 +261,7 @@ Parte desses dados também pode ser inserida pela equipe da clínica, por exempl
 
 ## 16. Encarregado e contato
 
-**16.1.** O Encarregado pelo tratamento de dados pessoais da Brain (art. 41 da LGPD) é [PREENCHER: nome do(a) Encarregado(a)], que pode ser contatado pelo e-mail [PREENCHER: e-mail do(a) Encarregado(a)].
+**16.1.** O Encarregado pelo tratamento de dados pessoais da Brain (art. 41 da LGPD) pode ser contatado pelo e-mail **brain.lmtd@gmail.com**.
 
 **16.2.** Correspondência: BRAIN AI INOVA SIMPLES (I.S.), Avenida Alberto Lamego, nº 555, Parque Califórnia, Campos dos Goytacazes/RJ, CEP 28.016-811.
 

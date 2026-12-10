@@ -181,7 +181,7 @@ Leia também a [Política de Privacidade](/privacidade/), que explica quais dado
 
 **15.3.** A Brain pode alterar, incluir ou retirar funcionalidades. Mudanças que reduzam funcionalidade essencial do plano contratado serão comunicadas à Clínica com pelo menos 30 dias de antecedência.
 
-**15.4.** O suporte às Clínicas é prestado pelo canal [PREENCHER: canal de suporte às clínicas — e-mail e/ou telefone e horário de atendimento].
+**15.4.** O suporte às Clínicas é prestado pelo canal e-mail brain.lmtd@gmail.com.
 
 ## 16. Suspensão e encerramento
 
@@ -233,6 +233,6 @@ Leia também a [Política de Privacidade](/privacidade/), que explica quais dado
 
 **21.4.** Fale com a Brain:
 
-- assuntos gerais e suporte: [PREENCHER: e-mail de contato da Brain];
-- privacidade e proteção de dados: Encarregado(a) [PREENCHER: nome do(a) Encarregado(a)], pelo e-mail [PREENCHER: e-mail do(a) Encarregado(a)];
+- assuntos gerais e suporte: brain.lmtd@gmail.com;
+- privacidade e proteção de dados: Encarregado(a) pelo tratamento de dados pessoais, pelo e-mail brain.lmtd@gmail.com;
 - correspondência: BRAIN AI INOVA SIMPLES (I.S.), Avenida Alberto Lamego, nº 555, Parque Califórnia, Campos dos Goytacazes/RJ, CEP 28.016-811.
