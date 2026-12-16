@@ -42,9 +42,11 @@ function ids(doc: LegalDocument): Set<string> {
   return set;
 }
 
+const UNNUMBERED = ["Uso de dados do Google", "Google user data (English version)"];
+
 const UPDATED_AT: Record<(typeof KEYS)[number], string> = {
   termos: "10 de dezembro de 2026",
-  privacidade: "10 de dezembro de 2026",
+  privacidade: "16 de dezembro de 2026",
 };
 
 describe.each(KEYS)("legal document %s", (key) => {
@@ -66,7 +68,9 @@ describe.each(KEYS)("legal document %s", (key) => {
 
   it("numbers its sections 1..N with no gap or repeat", () => {
     const numbers = doc.sections
-      .filter((s) => s.kind === "section")
+      // The two Google blocks sit above section 1 and are deliberately unnumbered, so
+      // that every "seção N" cross-reference in the text keeps pointing where it did.
+      .filter((s) => s.kind === "section" && !UNNUMBERED.includes(s.title))
       .map((s) => Number(/^(\d+)\./.exec(s.title)?.[1]));
     expect(numbers).toEqual(numbers.map((_, i) => i + 1));
   });
@@ -110,6 +114,16 @@ describe("content anchors the product depends on", () => {
     const terms = allText(loadLegalDocument("termos")).join(" ");
     expect(terms).toContain("192");
     expect(terms).toMatch(/não presta atendimento médico/i);
+  });
+
+  // Google's OAuth verification reads this page: the exact Limited Use sentence
+  // must stay plain text (no link inside it), in Portuguese and English blocks.
+  it("the Policy keeps the Google user data sections and the Limited Use sentence", () => {
+    const doc = loadLegalDocument("privacidade");
+    expect(doc.sections.slice(0, 2).map((s) => s.title)).toEqual(UNNUMBERED);
+    const limitedUse =
+      "secretarIA's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.";
+    expect(allText(doc).filter((t) => t.startsWith(limitedUse))).toHaveLength(2);
   });
 
   it("the Policy names the controller/operator split and the data-subject rights", () => {

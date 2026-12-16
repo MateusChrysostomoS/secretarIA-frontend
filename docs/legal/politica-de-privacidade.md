@@ -9,7 +9,9 @@
 
 # Política de Privacidade da secretarIA
 
-Última atualização: 10 de dezembro de 2026
+Última atualização: 16 de dezembro de 2026
+
+**Serviço:** secretarIA · **Empresa responsável:** Brain LMTD (razão social BRAIN AI INOVA SIMPLES (I.S.), CNPJ 66.977.878/0001-90) · **Contato de privacidade:** [brain.lmtd@gmail.com](mailto:brain.lmtd@gmail.com)
 
 Esta Política explica como são tratados os dados pessoais na **secretarIA**, a secretária virtual que atende pacientes e organiza agendamentos em nome de clínicas e profissionais de saúde. Ela foi escrita para pacientes, para as clínicas e suas equipes e para quem visita o site da secretarIA, e segue a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018, "LGPD") e o Marco Civil da Internet (Lei nº 12.965/2014).
 
@@ -20,6 +22,115 @@ Esta Política explica como são tratados os dados pessoais na **secretarIA**, a
 > - Para entender mensagens escritas livremente, o texto da conversa é processado por um provedor de inteligência artificial nos Estados Unidos. **Antes do envio, seu nome, e-mail e telefone são trocados por códigos**; o restante do texto, inclusive o que você contar sobre a sua saúde, segue como foi escrito.
 > - Alguns fornecedores ficam fora do Brasil (inteligência artificial, agenda, armazenamento de arquivos e pagamentos). A seção 7 diz quais.
 > - Você pode pedir acesso, correção, exclusão e exercer outros direitos, junto à clínica ou à Brain (seção 11).
+
+## Uso de dados do Google
+
+A secretarIA, fornecida pela Brain LMTD, se conecta ao **Google Agenda** da clínica ou do profissional de saúde. A conexão é opcional e só acontece depois que uma pessoa autorizada a permite na tela de consentimento do Google.
+
+### Permissões pedidas
+
+| Permissão (escopo) | O que alcança | Para quê |
+|---|---|---|
+| `https://www.googleapis.com/auth/calendar.events` | Eventos das agendas da conta conectada | Consultar horários livres e ocupados e criar, remarcar e cancelar os eventos das consultas. É o menor acesso que permite ler a disponibilidade e gravar na agenda que a clínica já usa |
+| `https://www.googleapis.com/auth/calendar.app.created` | Somente as agendas secundárias criadas pela própria secretarIA e os eventos dentro delas | Criar uma agenda separada para as consultas, quando a clínica prefere não misturá-las com a agenda pessoal de um profissional |
+
+Não pedimos acesso a contatos, e-mails, arquivos nem a outros dados da conta Google.
+
+### Quais dados lemos
+
+- o início e o fim dos eventos da agenda conectada, para saber quais horários estão livres ou ocupados;
+- o título e a descrição dos eventos, para mostrar a agenda à equipe da própria clínica no Console e para manter as anotações das consultas. Ao paciente e à inteligência artificial não são informados título, descrição ou participantes de compromissos de outras pessoas.
+
+### Para que usamos
+
+Somente para as funções de agendamento que o usuário vê: **oferecer horários livres e criar, remarcar e cancelar consultas** (e, com isso, confirmar e lembrar o paciente).
+
+### Onde guardamos
+
+Nos servidores da plataforma, no Brasil (Hostinger, São Paulo):
+
+- o token de atualização fornecido pelo Google, **criptografado**. Os tokens de acesso de curta duração não são armazenados;
+- para as consultas marcadas pela secretarIA ou pela equipe, o identificador e o link do evento, o tipo de consulta, o horário e o telefone do paciente.
+
+Não mantemos cópia da agenda: os demais eventos são lidos no momento do uso.
+
+### Por quanto tempo
+
+- O token fica guardado enquanto a integração estiver conectada. **Ao desconectar, ele é excluído imediatamente.**
+- Os registros das consultas ficam enquanto a clínica usar a secretarIA ou até que ela peça a eliminação.
+- Os eventos já criados continuam na agenda do Google, que é da clínica.
+
+### Com quem compartilhamos
+
+Com **ninguém**, exceto os prestadores essenciais de infraestrutura que fazem o serviço funcionar, e apenas no necessário:
+
+- **Hostinger**: hospedagem dos servidores e bancos de dados;
+- **Anthropic**: quando o paciente escreve livremente, a inteligência artificial pode receber os horários livres ou ocupados e os dados da consulta do próprio paciente, para redigir a resposta. Os dados não são usados para treinar modelos.
+
+Fora isso, só transferimos esses dados para cumprir a lei, proteger a segurança ou em caso de fusão ou aquisição.
+
+### O que não fazemos
+
+- **Não vendemos** dados do Google.
+- **Não usamos** dados do Google para publicidade, nem para criar perfis ou bancos de dados para outros fins.
+- **Não treinamos** modelos de inteligência artificial ou de aprendizado de máquina com dados do Google, nem os usamos para desenvolvê-los ou melhorá-los.
+- Pessoas da nossa equipe só leem esses dados com o consentimento do usuário, para investigar abuso ou incidente de segurança, para cumprir a lei ou de forma agregada e anonimizada.
+
+### Como revogar o acesso
+
+- No portal da clínica (Console), em Configurações, pelo botão **Desconectar** da seção do Google Agenda;
+- ou na sua conta Google, em [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
+
+### Como pedir a exclusão dos dados
+
+Escreva para [brain.lmtd@gmail.com](mailto:brain.lmtd@gmail.com) pedindo a exclusão dos dados do Google. Confirmamos a identidade de quem pede e respondemos em até 15 dias. Pacientes também podem fazer o pedido à clínica (seção 11).
+
+### Uso Limitado
+
+secretarIA's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.
+
+Em português: o uso e a transferência, para qualquer outro aplicativo, das informações recebidas das APIs do Google pela secretarIA seguem a [Política de Dados do Usuário dos Serviços de API do Google](https://developers.google.com/terms/api-services-user-data-policy), incluindo os requisitos de Uso Limitado.
+
+## Google user data (English version)
+
+**Service:** secretarIA · **Company:** Brain LMTD (registered name BRAIN AI INOVA SIMPLES (I.S.), Brazil) · **Contact:** [brain.lmtd@gmail.com](mailto:brain.lmtd@gmail.com)
+
+secretarIA is a virtual assistant that books appointments for health clinics. A clinic or health professional may optionally connect their **Google Calendar** through Google's consent screen.
+
+### Scopes we request
+
+- `https://www.googleapis.com/auth/calendar.events`: read availability and create, reschedule and cancel appointment events on the connected calendars;
+- `https://www.googleapis.com/auth/calendar.app.created`: create and manage a separate secondary calendar created by secretarIA itself, and the events in it.
+
+We do not request access to contacts, email, files or any other Google account data.
+
+### Data we read
+
+The start and end times of events, to know which times are free or busy, and event titles and descriptions, to show the calendar to the clinic's own staff and keep appointment notes. Titles, descriptions and attendees of other people's events are never disclosed to patients or to the AI model.
+
+### How we use it
+
+Only for the user-facing scheduling features: offering free times and creating, rescheduling and cancelling appointments, including confirmations and reminders.
+
+### Where we store it and for how long
+
+On our servers in Brazil (Hostinger, São Paulo). We store the Google refresh token, encrypted, and, for appointments booked through secretarIA, the event ID and link, appointment type, time and patient phone number. We do not keep a copy of the calendar. The token is deleted immediately on disconnection. Appointment records are kept while the clinic uses secretarIA or until it asks for deletion. Events already created remain on the clinic's Google Calendar.
+
+### Who we share it with
+
+No one, except essential infrastructure providers, and only as needed: Hostinger (hosting) and Anthropic (the AI model may receive free or busy times and the patient's own appointment details to write a reply; it does not train on this data). Otherwise, data is transferred only to comply with the law, for security reasons or in a merger or acquisition.
+
+### What we never do
+
+We do not sell Google user data. We do not use it for advertising. We do not use it to develop, improve or train AI or machine learning models. Our staff only read it with the user's consent, for security or abuse investigations, to comply with the law, or in aggregated and anonymised form.
+
+### Revoking access and requesting deletion
+
+Disconnect in the clinic portal (Settings, Google Calendar, "Desconectar") or at [myaccount.google.com/permissions](https://myaccount.google.com/permissions). To have your data deleted, email [brain.lmtd@gmail.com](mailto:brain.lmtd@gmail.com); we verify your identity and reply within 15 days.
+
+### Limited Use
+
+secretarIA's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements. See the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy).
 
 ## 1. Sobre esta Política
 
@@ -141,18 +252,7 @@ Parte desses dados também pode ser inserida pela equipe da clínica, por exempl
 
 **6.3.** Em caso de reorganização societária, como fusão ou aquisição, os dados podem ser transferidos à empresa sucessora, que ficará obrigada a esta Política.
 
-**6.4. Dados recebidos das APIs do Google (Google Agenda).** A conexão com o Google Agenda é opcional e só acontece depois que uma pessoa autorizada da clínica ou o profissional a autoriza na tela de consentimento do Google. A secretarIA pede apenas dois acessos, ambos limitados à agenda:
-
-| Permissão (escopo) | O que alcança | Para quê |
-|---|---|---|
-| `https://www.googleapis.com/auth/calendar.events` | Eventos das agendas da conta conectada | Consultar horários livres e ocupados e criar, alterar e cancelar os eventos das consultas marcadas pela secretarIA ou pela equipe. É o menor acesso que permite ler a disponibilidade e gravar na agenda que a clínica já usa |
-| `https://www.googleapis.com/auth/calendar.app.created` | Somente as agendas secundárias criadas pela própria secretarIA e os eventos dentro delas | Criar uma agenda separada para as consultas, quando a clínica prefere não misturá-las com a agenda pessoal de um profissional |
-
-Não pedimos acesso a contatos, e-mails, arquivos nem a outros dados da conta Google. Guardamos apenas o token de atualização fornecido pelo Google, criptografado; os tokens de acesso de curta duração não são armazenados. Não mantemos cópia da agenda: para os eventos que a própria secretarIA cria, registramos o identificador, o link, o tipo de consulta, o horário e o telefone do paciente, para confirmar, remarcar, cancelar e lembrar.
-
-O uso e a transferência, para qualquer outro aplicativo, das informações recebidas das APIs do Google pela secretarIA seguirão a [Política de Dados do Usuário dos Serviços de API do Google](https://developers.google.com/terms/api-services-user-data-policy), incluindo os requisitos de Uso Limitado. Em especial, os dados do Google Agenda são usados somente para oferecer as funções de agendamento visíveis ao usuário; não são usados para publicidade, para criar perfis ou bancos de dados para outros fins, nem para desenvolver, melhorar ou treinar modelos de inteligência artificial ou de aprendizado de máquina generalistas; e não são vendidos nem transferidos a terceiros, salvo para prestar o serviço, cumprir a lei, proteger a segurança ou em caso de fusão ou aquisição. Pessoas da nossa equipe só leem esses dados com o consentimento do usuário, para investigar abuso ou incidente de segurança, para cumprir a lei ou de forma agregada e anonimizada. A clínica pode desconectar a integração a qualquer momento no Portal ou em [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
-
-*SecretarIA's use and transfer to any other app of information received from Google APIs will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.*
+**6.4. Dados recebidos das APIs do Google (Google Agenda).** O que lemos, para que usamos, onde e por quanto tempo guardamos, com quem compartilhamos, como revogar o acesso e a declaração de Uso Limitado estão em [Uso de dados do Google](#uso-de-dados-do-google), com [versão em inglês](#google-user-data-english-version).
 
 ## 7. Transferência internacional de dados
 
