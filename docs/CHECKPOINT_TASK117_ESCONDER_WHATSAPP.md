@@ -34,6 +34,10 @@ Como o aviso chega hoje (conferido na secretarIA, `appointment_release.notify_ca
 cancelamento de paciente do Portal vai para o chat; os demais só por WhatsApp. A criação de consulta
 pela agenda (`POST /tenants/me/calendar/appointments`) não envia mensagem nenhuma.
 
+> **TASK-131 (2026-12-22):** a tela `/configuracao` foi apagada; as linhas `configuracao/*` acima não existem mais e o
+> interruptor não as traz de volta (os textos equivalentes vivem no Portal). `OnboardingBanner` agora é montado em
+> `/inicio`. Ver `CHECKPOINT_configuracao_aposentada.md`.
+
 ## O que continua de propósito
 
 - Landing `/`: já dizia só "WhatsApp em breve" (preso por `app/__tests__/landing-page.test.ts`).

@@ -5,12 +5,11 @@
 // also served in brain-frontend does not exist on this domain; /inicio is this
 // domain's answer to that portal's doctor dashboard, minus the product switching.
 //
-// Extracted out of PortalShell so the secretarIA screens (/agenda,
-// /configuracao) can render the SAME header. They cannot use
-// PortalShell itself: their layout is a height:100vh flex column with its own
+// Extracted out of PortalShell so the secretarIA agenda (/agenda) can render the
+// SAME header. It cannot use PortalShell itself: its layout is a height:100vh flex column with its own
 // internal scroll area (calendar grid, sticky save bar), not PortalShell's
-// document-scrolling sidebar+main grid. Before this they shipped their own
-// product header, so the chrome visibly changed when a doctor navigated into them.
+// document-scrolling sidebar+main grid. Before this it shipped its own
+// product header, so the chrome visibly changed when a doctor navigated into it.
 //
 // The Brain brand never varies. `product` only ADDS the per-screen product lockup
 // beside it (see ProductLockup).
@@ -31,7 +30,7 @@ type PortalHeaderProps = {
   // Identity shown on the right (admin email or clinic name).
   userLabel: string;
   // Logging out. OPTIONAL, and that is the whole gate on the "Sair" button:
-  // /agenda and /configuracao render this same header for a session-less demo
+  // /agenda renders this same header for a session-less demo
   // VISITOR (see useSecretariaHub — a missing session there means "stay in demo
   // mode", not "leave"), and offering "Sair" to someone who never signed in
   // names an account state that does not exist. Omit the handler and the button
@@ -78,7 +77,7 @@ export function PortalHeader({
             brand at the root would drop a signed-in user out of the portal. This
             is the one way back to /inicio; "Sair" beside it is still how you
             leave, when there is a session to leave. Not every render of this
-            header is behind a session: /agenda and /configuracao also serve a
+            header is behind a session: /agenda also serves a
             session-less VISITOR in demo mode (see useSecretariaHub / HubNotice).
             For that visitor the link costs one extra client navigation —
             /inicio's guard finds no session and replaces with LOGIN_ROUTE. */}

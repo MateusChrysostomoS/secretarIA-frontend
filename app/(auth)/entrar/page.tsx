@@ -5,7 +5,7 @@
 // Lived at "/" until 2026-10-19, when "/" became the product's public landing
 // page (app/(marketing)/page.tsx). The screen itself moved unchanged: same form,
 // same session check on mount, same ?reset=success banner. What it signs into
-// is the older hub (/inicio, /agenda, /configuracao); the clinic platform the
+// is the older hub (/inicio, /agenda); the clinic platform the
 // landing's "Entrar" opens is the Brain-Message console, on its own domain —
 // see lib/platform-links.ts.
 //

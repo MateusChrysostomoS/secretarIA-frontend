@@ -235,3 +235,5 @@ Rules:
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
 
 TASK-082: contadores e limite do catálogo (40 por profissional, 120 por clínica, 60 convênios) na Configuração; mesclado no `main` local, sem deploy: `docs/CHECKPOINT_limites_catalogo.md`.
+
+TASK-131: a tela `/configuracao` foi aposentada e só redireciona para o Portal; o que este arquivo diz sobre ela acima é história: `docs/CHECKPOINT_configuracao_aposentada.md`.

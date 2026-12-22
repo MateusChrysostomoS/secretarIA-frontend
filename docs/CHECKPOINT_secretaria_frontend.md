@@ -38,6 +38,9 @@ lados, está em `secretarIA/docs/CHECKPOINT_whatsapp_text_limits.md`.
 > `docs/CHECKPOINT_agenda_datas_reais.md` — inclui as decisões de produto tomadas
 > (semana começando no domingo, busca do mês seguindo a grade) e por quê.
 
+> **2026-12-22 — a Configuração saiu deste site (TASK-131).** `/configuracao` só redireciona para o Portal; as
+> menções a essa tela abaixo são história. Ver `docs/CHECKPOINT_configuracao_aposentada.md`.
+
 > **2026-10-19 — `/` virou o site público do produto.** A landing da secretarIA
 > (`app/(marketing)/`) ocupa a raiz; o formulário de login do hub antigo mudou, sem
 > alteração de comportamento, para **`/entrar`** (`LOGIN_ROUTE` em `lib/portal-routes.ts`).
@@ -78,7 +81,7 @@ nasce com `InviteTeamMemberModal`, a lista de secretárias e o `Role` de 4 valor
 | `/entrar` | **login** do hub (era `/` até 2026-10-19) | composição NOVA (ver abaixo) |
 | `/inicio` | **home do portal** (`PORTAL_HOME`) — nome da clínica + cards pro resto do app | modelada em `(site)/doctor/dashboard`, adicionada em 2026-08-23 (ver decisão nº7) |
 | `/agenda` | agenda da clínica | `(site)/secretaria/agenda/*` |
-| `/configuracao` | configuração da secretarIA | `(site)/secretaria/configuracao/*` |
+| `/configuracao` | **aposentada (TASK-131)**: só leva ao Portal | ver `CHECKPOINT_configuracao_aposentada.md` |
 | `/app/onboarding` | máquina de estado da conexão WhatsApp Coexistence | `(site)/app/onboarding/*` |
 | `/esqueci_senha`, `/esqueci_senha/token`, `/esqueci_senha/atualizar_senha` | recuperação de senha (3 passos) | `(SignOut)/esqueci_senha/*` — portado nesta mesma rodada, ver "O que foi portado" |
 
