@@ -16,5 +16,6 @@ export default defineConfig({
     },
   },
   // Lets a test render a .tsx component to static markup; tsconfig keeps "preserve" for Next.
-  esbuild: { jsx: "automatic" },
+  // Vite 8 transforms with Oxc (the old `esbuild` option no longer applies).
+  oxc: { jsx: { runtime: "automatic" } },
 });
