@@ -23,6 +23,7 @@ import {
   type DoctorOnboarding,
   type OnboardingBlockerReason,
 } from "@/lib/manage-api";
+import { PLATFORM_LOGIN_HREF } from "@/lib/platform-links";
 import { WHATSAPP_ENABLED } from "@/lib/whatsapp-flag";
 import { attemptFailureSuffix } from "./lib/attempt-error";
 import { StateTimeline } from "./_components/StateTimeline";
@@ -223,9 +224,9 @@ function ActivationScreen() {
                         : "Estamos sincronizando o histórico do seu WhatsApp Business — isso pode levar algumas horas. Mantenha o Business App aberto e o celular desbloqueado enquanto isso."}
                     </p>
                   </div>
-                  <Link href="/configuracao" className="btn btn--primary btn--sm">
+                  <a href={PLATFORM_LOGIN_HREF} className="btn btn--primary btn--sm">
                     Concluir configuração
-                  </Link>
+                  </a>
                 </div>
               </div>
             )}

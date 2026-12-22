@@ -73,6 +73,7 @@ import {
   formatBlockSummary,
 } from "./lib/hub-mapping";
 import { portalNoticeMessage } from "./lib/cancel-notice";
+import { PLATFORM_LOGIN_HREF } from "@/lib/platform-links";
 import { WHATSAPP_ENABLED } from "@/lib/whatsapp-flag";
 
 // ---------------------------------------------------------------------------
@@ -724,7 +725,7 @@ export default function AgendaPage() {
         <ConfigGapBanner
           session={session}
           enabled={hubCheckReady && !notEntitled}
-          fixHref="/configuracao?secao=prof"
+          fixHref={PLATFORM_LOGIN_HREF}
         />
 
         {/* no session / not entitled / hub unavailable / hub not configured */}

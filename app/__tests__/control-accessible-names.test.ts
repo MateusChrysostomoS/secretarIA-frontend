@@ -28,40 +28,25 @@ import path from "node:path";
 const repoRoot = process.cwd();
 const read = (rel: string) => readFileSync(path.join(repoRoot, rel), "utf8");
 
-const CTOGGLE = "app/(site)/configuracao/components/CToggle.tsx";
-const CSELECT = "app/(site)/configuracao/components/CSelect.tsx";
-const TOGGLE_ROW = "app/(site)/configuracao/components/ToggleRow.tsx";
+// CToggle, CSelect, ToggleRow and NumberField left with the Configuração screen (TASK-131).
 const MODALS = "app/(site)/agenda/modals.tsx";
 const PAUSE_TOGGLES = "app/(site)/app/onboarding/_components/PauseToggles.tsx";
-const PIX = "app/(site)/configuracao/components/PixSection.tsx";
 
 // Every file that renders one of the controls below.
 const CALL_SITE_FILES = [
-  "app/(site)/configuracao/components/AvailabilitySection.tsx",
-  "app/(site)/configuracao/components/MessagesSection.tsx",
-  "app/(site)/configuracao/components/ServicesSection.tsx",
-  PIX,
-  TOGGLE_ROW,
   MODALS,
   PAUSE_TOGGLES,
-  // TASK-008 — convênio (health-insurance) UI, new CToggle/ToggleRow call
-  // sites (per-plan "aceitar" toggles; the "cobrar sinal" ones left in TASK-085 R U1).
-  "app/(site)/configuracao/components/InsuranceSection.tsx",
-  "app/(site)/configuracao/components/ProfessionalInsuranceSection.tsx",
 ];
 
 // The hand-written controls, each with the file that defines it.
 const CONTROLS = [
-  { name: "CToggle", definedIn: CTOGGLE },
-  { name: "CSelect", definedIn: CSELECT },
   { name: "Select", definedIn: MODALS },
   { name: "Toggle", definedIn: MODALS },
   { name: "Switch", definedIn: PAUSE_TOGGLES },
 ];
 
-// The three that render <button role="switch"> directly. ToggleRow only wraps
-// CToggle, so it has no element of its own to carry the role.
-const SWITCH_IMPLEMENTATIONS = [CTOGGLE, MODALS, PAUSE_TOGGLES];
+// The two that render <button role="switch"> directly.
+const SWITCH_IMPLEMENTATIONS = [MODALS, PAUSE_TOGGLES];
 
 /**
  * The opening tag of every `<Name ...>` element in `src`.
@@ -104,18 +89,6 @@ describe("hand-written form controls declare a required label (A11Y-1)", () => {
 
   it.each(CONTROLS)("$name spends that label on aria-label", ({ definedIn }) => {
     expect(read(definedIn)).toMatch(/aria-label=\{label\}/);
-  });
-
-  it("ToggleRow forwards its visible title down as the switch's name", () => {
-    // Its <label> wrapper does name the button — but with the label's whole
-    // text content, title and ~300-char description run together.
-    expect(read(TOGGLE_ROW)).toMatch(/<CToggle[\s\S]*?label=\{title\}/);
-  });
-
-  it("NumberField names its input directly", () => {
-    // Field's <label> binds to its FIRST labelable descendant, which is
-    // HelpTip's <button> whenever `tip` is set — so the input gets nothing.
-    expect(read(PIX)).toMatch(/aria-label=\{label\}/);
   });
 });
 

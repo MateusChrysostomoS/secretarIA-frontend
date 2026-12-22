@@ -38,7 +38,7 @@ const repoRoot = process.cwd();
 const read = (rel: string) => readFileSync(path.join(repoRoot, rel), "utf8");
 
 const SHELL_CSS = "app/(site)/app-shell.css";
-const SCREENS = ["app/(site)/configuracao/page.tsx", "app/(site)/agenda/page.tsx"];
+const SCREENS = ["app/(site)/agenda/page.tsx"]; // Configuração left in TASK-131
 
 describe("full-viewport app shell (FIX 33)", () => {
   it("pins the screen root to the viewport with position: fixed", () => {

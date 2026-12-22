@@ -111,49 +111,8 @@ describe("agenda", () => {
   });
 });
 
-describe("configuration", () => {
-  const messages = async () =>
-    render((await import("../configuracao/components/MessagesSection")).MessagesSection, {
-      v: {
-        clinicDescription: "",
-        clinicDescriptionMax: 200,
-        greetingPreviewTemplate: "",
-        returningGreetingMessage: "",
-        language: "pt-BR",
-      },
-      set: noop,
-    });
-  const context = async () =>
-    render((await import("../configuracao/components/ContextSection")).ContextSection, {
-      v: {
-        clinicName: "Vale Verde",
-        street: "",
-        number: "",
-        complement: "",
-        neighborhood: "",
-        city: "",
-        state: "",
-        zip: "",
-        collectInsurance: false,
-      },
-      set: noop,
-      session: null,
-      insuranceMode: { mode: null, loading: false },
-    });
-
-  it("off: the sections talk about the clinic chat only", async () => {
-    expect(await messages()).not.toMatch(/whatsapp/i);
-    expect(await context()).not.toMatch(/whatsapp/i);
-    expect(await context()).toContain("no chat da clínica");
-  });
-
-  it("on: the previous text is back", async () => {
-    flag.on = true;
-    expect(await messages()).toContain("se comporta no WhatsApp");
-    expect(await context()).toContain("é definido na ativação do WhatsApp");
-    expect(await context()).toContain("respostas do WhatsApp");
-  });
-
+// The configuration screen left in TASK-131; these limit texts are shared code in lib/.
+describe("limit texts", () => {
   it("limit warnings keep the same limit with or without the channel name", async () => {
     const off = await import("@/lib/whatsapp-limits");
     const offTexts = [

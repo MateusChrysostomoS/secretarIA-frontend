@@ -5,9 +5,9 @@
 //
 // WHY IT EXISTS (2026-08-23). The 3-domain split (2026-08-14) made /agenda the
 // home, on the reasoning that one product needs one screen. That held for a week
-// and then didn't: /agenda and /configuracao had no link between them, so a doctor
-// who signed in could reach the configuration screen only by typing its URL. The
-// fix is the shape brain-frontend already proved — a home that is a directory of
+// and then didn't: the screens had no link between them, so a doctor who signed in
+// could reach the second one only by typing its URL. The configuration has since
+// moved to the Portal (TASK-131), and its two cards here point there. The fix is the shape brain-frontend already proved — a home that is a directory of
 // destinations rather than one of the destinations. See
 // docs/CHECKPOINT_secretaria_frontend.md, decision nº2.
 //
@@ -20,15 +20,14 @@
 // (a leftover of the clone, see lib/manage-api.ts).
 //
 // WHAT THE ROLES CHANGE — and it is less than you would guess. Not which screens
-// exist: every PORTAL_ROLES member can open /agenda and /configuracao, and neither
-// guards on role at the door. Not the cards either. Checked route by route rather
+// exist: every PORTAL_ROLES member can open /agenda, which does not guard on role
+// at the door. Not the cards either. Checked route by route rather
 // than assumed: the ONLY owner-only endpoint in brain-api is `pause_onboarding`
 // (`require_owner`, which even admits `secretary`), and it lives on /app/onboarding,
 // not behind anything here — both invite routes are `require_doctor`, opened up
 // deliberately in the 2026-07-22 corrections round.
 //
-// So ownership changes no destination on this screen, and pretending otherwise
-// would have this home disagree with /configuracao about the same buttons. What
+// So ownership changes no destination on this screen. What
 // canManageClinic drives is a SIGNAL: the "Titular da clínica" badge and the
 // subtitle. A statement of fact about the session, not a gate over a door that
 // isn't locked.
@@ -38,12 +37,14 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 
 import { getDoctorMe, type DoctorMe } from "@/lib/manage-api";
+import { PLATFORM_LOGIN_HREF } from "@/lib/platform-links";
 import { WHATSAPP_ENABLED } from "@/lib/whatsapp-flag";
 import { LOGIN_ROUTE, PORTAL_ROLES, canManageClinic } from "@/lib/portal-routes";
 import { signOut } from "@/lib/sign-out";
 
 import { BrandIcon, type IconName } from "../_components/BrandIcon";
 import { ConfigGapBanner } from "../_components/ConfigGapBanner";
+import { OnboardingBanner } from "../_components/OnboardingBanner";
 import { PortalAccessNotice } from "../_components/PortalAccessNotice";
 import { PortalHeader } from "../_components/PortalHeader";
 import { SecretariaWordmark } from "../_components/SecretariaWordmark";
@@ -134,7 +135,7 @@ export default function InicioPage() {
   // onLogout is passed UNCONDITIONALLY here even though `session` is null in this
   // branch: usePortalGuard leaves it null while reporting accessDenied, yet the
   // session is real and in storage, and logging out is the only exit this screen
-  // has. Gating it on `session` (as /agenda and /configuracao do, for the
+  // has. Gating it on `session` (as /agenda does, for the
   // opposite reason) would strand the user. The
   // page head is deliberately dropped: "Sua clínica / Bem-vindo(a)" over a notice
   // saying this is not their portal would be the app contradicting itself.
@@ -171,11 +172,15 @@ export default function InicioPage() {
       <ConfigGapBanner
         session={session}
         enabled={me?.entitlements.products.secretaria === true}
-        fixHref="/configuracao?secao=prof"
+        fixHref={PLATFORM_LOGIN_HREF}
       />
       {/* .portal-main carries the design system's page padding and 1100px measure;
           it normally sits in PortalShell's sidebar grid, so centring is ours. */}
       <main className="portal-main" style={{ margin: "0 auto", width: "100%" }}>
+        {/* The only way into /app/onboarding. It renders nothing while
+            WHATSAPP_ENABLED is off (TASK-117); it moved here from the retired
+            configuration screen so the activation is reachable once it is on. */}
+        <OnboardingBanner session={session} />
         <header className="portal-page-head">
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
@@ -205,7 +210,7 @@ export default function InicioPage() {
             banner above the links, never a replacement for them. This screen is
             PORTAL_HOME and the fallback of every other screen's guard: if a bad
             /doctor/me could blank the card grid, one failing request would leave
-            the user with no way to reach /agenda or /configuracao at all. */}
+            the user with no way to reach /agenda or the Portal at all. */}
         {error && (
           <div
             className="portal-error"
@@ -241,7 +246,7 @@ export default function InicioPage() {
             description="Consultas marcadas e disponibilidade da sua clínica."
           />
           <QuickLink
-            href="/configuracao"
+            href={PLATFORM_LOGIN_HREF}
             icon="sliders"
             title={
               <>
@@ -250,22 +255,18 @@ export default function InicioPage() {
             }
             description={`Ajuste como o atendimento no ${
               WHATSAPP_ENABLED ? "WhatsApp" : "chat da clínica"
-            } responde seus pacientes.`}
+            } responde seus pacientes. Abre no Portal.`}
           />
           {/* NOT owner-gated, and that is deliberate. brain-api gates both invite
               routes with require_doctor, not require_owner — they were owner-only
               until the 2026-07-22 corrections round opened them to any doctor or
-              staff — and ProfessionalsSection renders the two invite buttons behind
-              a plain `session &&` for the same reason. Hiding this card from a
-              non-owner would invent a restriction neither layer imposes, and the
-              two screens would then disagree about the same affordance.
-              `?secao=prof` lands on the Profissionais section rather than the top
-              of an eight-section page; /configuracao reads that param itself. */}
+              staff. The invite itself lives in the Portal, which decides who may
+              send it; hiding this card here would only hide the way there. */}
           <QuickLink
-            href="/configuracao?secao=prof"
+            href={PLATFORM_LOGIN_HREF}
             icon="users"
             title="Convidar equipe"
-            description="Adicione médicos e secretárias ao portal da clínica."
+            description="Adicione médicos e secretárias à clínica. Abre no Portal."
           />
         </div>
       </main>
