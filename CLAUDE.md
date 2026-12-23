@@ -20,7 +20,7 @@ Site de vitrine da secretarIA e poucas telas antigas do hub. Cadastro, compra e 
 - Só dois clientes HTTP: `lib/manage-api.ts` (brain-api) e `lib/secretaria-hub.ts` (secretarIA).
 - Token de acesso só em memória; `ensureSession()` na montagem. O refresh é cookie httpOnly de mesma origem; não voltar a `SameSite=None`.
 - `X-Brain-Client: web` vai no refresh e fica de fora do logout, de propósito.
-- `/configuracao` só leva ao Portal; o build exige `NEXT_PUBLIC_PLATFORM_LOGIN_URL`.
+- `/configuracao` só leva ao Portal; defina `NEXT_PUBLIC_PLATFORM_LOGIN_URL` no build. Sem ela o build passa, mas "Entrar" abre o login antigo.
 - Textos legais só em `docs/legal/`.
 - WhatsApp escondido por `lib/whatsapp-flag.ts`, não apagado.
 
