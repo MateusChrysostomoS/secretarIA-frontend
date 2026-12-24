@@ -34,7 +34,7 @@ import type { Metadata } from "next";
 
 import { BrandIcon, type IconName } from "@/app/(site)/_components/BrandIcon";
 import { ThemeToggle } from "@/app/(site)/_components/ThemeToggle";
-import { PLATFORM_LOGIN_HREF, PRIVACY_HREF, SITE_URL, TERMS_HREF } from "@/lib/platform-links";
+import { DEMO_HREF, PLATFORM_LOGIN_HREF, PRIVACY_HREF, SITE_URL, TERMS_HREF } from "@/lib/platform-links";
 
 import { ContactForm } from "./_components/ContactForm";
 import { MotionReveal } from "./_components/demo/MotionReveal";
@@ -258,7 +258,7 @@ export default function LandingPage() {
       </a>
       <SmoothScroll />
 
-      <SiteHeader links={NAV} platformHref={PLATFORM_LOGIN_HREF} />
+      <SiteHeader links={NAV} platformHref={PLATFORM_LOGIN_HREF} demoHref={DEMO_HREF} />
 
       <main id="conteudo" tabIndex={-1}>
         {/* ── Ato 1 — Hero ── */}
@@ -275,9 +275,12 @@ export default function LandingPage() {
                 <span className="lp-nw">e-mail</span>. Quando não tem a resposta, oferece passar a conversa para alguém da equipe.
               </p>
               <div className="lp-hero__cta lp-rise lp-rise--4">
-                <a href="#contato" className="btn btn--primary btn--lg btn--icon-r">
-                  Agendar demonstração
+                <a href={DEMO_HREF} className="btn btn--primary btn--lg btn--icon-r">
+                  Testar a secretarIA agora
                   <BrandIcon name="arrowR" />
+                </a>
+                <a href="#contato" className="btn btn--outline btn--lg">
+                  Agendar demonstração
                 </a>
                 <a className="gd-cue" href="#secretaria">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -315,10 +318,15 @@ export default function LandingPage() {
         {/* ── Ato 2 — a secretarIA na prática (fixado) ── */}
         <SecretariaDemo
           cta={
-            <a href="#contato" className="btn btn--primary btn--lg btn--icon-r">
-              Quero a secretarIA na clínica
-              <BrandIcon name="arrowR" />
-            </a>
+            <>
+              <a href={DEMO_HREF} className="btn btn--primary btn--icon-r">
+                Testar a secretarIA agora
+                <BrandIcon name="arrowR" />
+              </a>
+              <a href="#contato" className="btn btn--outline">
+                Quero a secretarIA na clínica
+              </a>
+            </>
           }
         />
 

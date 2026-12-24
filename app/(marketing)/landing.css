@@ -181,7 +181,9 @@
   line-height: 1; color: var(--ink);
 }
 .lp-brand__word em { font-style: italic; color: var(--brand); }
-.lp-navlinks { margin-inline: auto; }
+.lp-navlinks { margin-inline: auto; white-space: nowrap; }
+/* With three actions on the right, "Falar com a equipe" steps aside on narrower desktops. */
+@media (min-width: 1121px) and (max-width: 1320px) { .lp-navactions .lp-hide-lg { display: none; } }
 .lp-navlinks ul { display: flex; gap: 2px; list-style: none; }
 .lp-navlinks a {
   display: inline-flex; align-items: center; min-height: 40px;

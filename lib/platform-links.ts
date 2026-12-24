@@ -53,6 +53,19 @@ export function resolvePlatformLoginHref(raw: string | undefined | null): string
   return url ? url.toString() : LOGIN_ROUTE;
 }
 
+// The public demo of the secretarIA (TASK-126): /demo on the clinic platform, the
+// same origin as its login, so it needs no variable of its own. A build without
+// (or with an invalid) login URL falls back to the published demo: this app has
+// no demo of its own to open instead.
+export const PUBLISHED_DEMO_HREF = "https://app.secretariabrainai.com.br/demo/";
+
+export function resolveDemoHref(raw: string | undefined | null): string {
+  const url = parsePublicUrl(raw);
+  return url ? `${url.origin}/demo/` : PUBLISHED_DEMO_HREF;
+}
+
+export const DEMO_HREF = resolveDemoHref(process.env.NEXT_PUBLIC_PLATFORM_LOGIN_URL);
+
 // This site's public origin, or null. Only the ORIGIN survives: canonical and
 // og:url are built from it, and a stray path would make every one of them wrong.
 export function resolveSiteUrl(raw: string | undefined | null): URL | null {

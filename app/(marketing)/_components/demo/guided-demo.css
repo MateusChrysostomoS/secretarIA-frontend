@@ -255,7 +255,7 @@ html.lenis, html.lenis body { height: auto; }
   padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
   background: var(--t-bg); color: var(--t-text); border: 1px solid var(--t-bd);
 }
-.gd-act__cta { margin-top: 4px; }
+.gd-act__cta { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 10px; }
 /* each act's single CTA wears its product's colour */
 .gd-page .gd-act .btn--primary,
 .gd-page .gd-act .btn-primary { background: var(--t-solid); color: var(--t-on); border-color: var(--t-solid); }

@@ -25,9 +25,11 @@ export type SiteNavLink = { href: string; label: string };
 type SiteHeaderProps = {
   links: SiteNavLink[];
   platformHref: string;
+  /** The public demo of the secretarIA. */
+  demoHref: string;
 };
 
-export function SiteHeader({ links, platformHref }: SiteHeaderProps) {
+export function SiteHeader({ links, platformHref, demoHref }: SiteHeaderProps) {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -81,15 +83,18 @@ export function SiteHeader({ links, platformHref }: SiteHeaderProps) {
         </nav>
 
         <div className="lp-navactions">
-          <a href="#contato" className="btn btn--outline btn--sm lp-hide-xs">
+          <a href="#contato" className="btn btn--outline btn--sm lp-hide-xs lp-hide-lg">
             Falar com a equipe
           </a>
           <a
             href={platformHref}
-            className="btn btn--primary btn--sm"
+            className="btn btn--outline btn--sm"
             aria-label="Entrar na plataforma da clínica"
           >
             Entrar
+          </a>
+          <a href={demoHref} className="btn btn--primary btn--sm lp-hide-xs">
+            Testar agora
           </a>
           <button
             ref={buttonRef}
@@ -107,6 +112,9 @@ export function SiteHeader({ links, platformHref }: SiteHeaderProps) {
 
       <nav id="lp-mnav" className="lp-mnav" aria-label="Seções da página" hidden={!open}>
         <ul className="lp-wrap">
+          <li>
+            <a href={demoHref}>Testar a secretarIA agora</a>
+          </li>
           {links.map((l) => (
             <li key={l.href}>
               <a href={l.href} onClick={() => setOpen(false)}>

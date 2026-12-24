@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { PUBLISHED_DEMO_HREF, resolveDemoHref } from "../platform-links";
 
 import {
   PRIVACY_HREF,
@@ -77,5 +78,18 @@ describe("legal page links", () => {
   it("point at /termos/ and /privacidade/", () => {
     expect(TERMS_HREF).toBe("/termos/");
     expect(PRIVACY_HREF).toBe("/privacidade/");
+  });
+});
+
+describe("resolveDemoHref", () => {
+  it("opens /demo on the same origin as the platform login", () => {
+    expect(resolveDemoHref("https://plataforma.exemplo.com.br/login/")).toBe(
+      "https://plataforma.exemplo.com.br/demo/",
+    );
+  });
+
+  it("falls back to the published demo when the variable is empty or invalid", () => {
+    expect(resolveDemoHref("")).toBe(PUBLISHED_DEMO_HREF);
+    expect(resolveDemoHref("javascript:alert(1)")).toBe(PUBLISHED_DEMO_HREF);
   });
 });
